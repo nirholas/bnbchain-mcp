@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/nirholas/bnbchain-mcp"
 url: "https://bnbchain-mcp.modelcontextprotocol.name"
 license: "LicenseRef-All-Rights-Reserved"
-version: "1.0.5"
+version: "1.1.0"
 date-released: "2026-12-10"
 keywords:
   - mcp

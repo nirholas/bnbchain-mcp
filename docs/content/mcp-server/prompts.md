@@ -5,7 +5,7 @@ description: The 32 prompt templates the BNB Chain MCP server registers for toke
 
 # Prompts reference
 
-The server registers **32 prompts**. Prompts are templates a client can offer to the user (for example as slash commands); each one tells the model which tools to call. Generated from `prompts/list` of version 1.0.5.
+The server registers **32 prompts**. Prompts are templates a client can offer to the user (for example as slash commands); each one tells the model which tools to call. Generated from `prompts/list` of version 1.1.0.
 
 ## `analyze_block`
 

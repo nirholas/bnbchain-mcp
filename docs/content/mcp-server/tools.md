@@ -5,7 +5,7 @@ description: All 112 tools the BNB Chain MCP server registers, grouped by module
 
 # Tools reference
 
-The server registers **112 tools** in 20 modules. This page is generated from the `tools/list` response of version 1.0.5 by `scripts/generate-docs.mjs`.
+The server registers **112 tools** in 20 modules. This page is generated from the `tools/list` response of version 1.1.0 by `scripts/generate-docs.mjs`.
 
 Every EVM tool takes a `network` argument (default `bsc`). Tools that sign a transaction take a `privateKey` argument that defaults to the `PRIVATE_KEY` environment variable. Every other tool is read-only.
 

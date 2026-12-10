@@ -1,6 +1,6 @@
 # BNB Chain MCP Server: full reference
 
-> Model Context Protocol server for BNB Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage. Package `@nirholas/bnbchain-mcp` version 1.0.5, 112 tools, 32 prompts. Generated from the server's own tools/list and prompts/list by scripts/generate-docs.mjs.
+> Model Context Protocol server for BNB Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage. Package `@nirholas/bnbchain-mcp` version 1.1.0, 112 tools, 32 prompts. Generated from the server's own tools/list and prompts/list by scripts/generate-docs.mjs.
 
 Source: https://github.com/nirholas/bnbchain-mcp
 Docs: https://bnbchain-mcp.modelcontextprotocol.name/

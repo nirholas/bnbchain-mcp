@@ -1,6 +1,6 @@
 {
   "name": "@nirholas/bnbchain-mcp",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Model Context Protocol (MCP) server for BNB Chain - BSC EVM and Greenfield decentralized storage",
   "main": "build/index.js",
   "bin": {

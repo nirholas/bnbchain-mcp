@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Fixed
 
 - Lending: `get_lending_rates` on an Aave market without an `asset` failed with "Could not fetch rates"; the error and the tool description now say the asset address is needed.
@@ -35,7 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `src/bnb.test.ts` replaced by `test/chains.test.ts` and `test/transfers.test.ts`. The old file never imported any code from this repository; every case asserted that a mocked viem or fetch returned what it was told to. The new tests run the real network tables, balance reads and BNB and BEP20 transfers against a JSON-RPC transport at the boundary, and check the signed transaction bytes (recipient, amount, token decimals) without broadcasting anything.
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `llms.txt` now list the commands that work and the real tool count.
 - The site publishes `robots.txt`, `llms.txt`, `llms-full.txt` and `/.well-known/security.txt`, and every page has Open Graph, Twitter card and JSON-LD metadata.
-- `CITATION.cff`, `SECURITY.md` and the Claude Code plugin manifest corrected (version 1.0.5, accurate description).
+- `CITATION.cff`, `SECURITY.md` and the Claude Code plugin manifest corrected (version 1.1.0, accurate description).
 
 ### Removed
 

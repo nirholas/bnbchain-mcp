@@ -7,7 +7,7 @@
     "url": "https://github.com/nirholas/bnbchain-mcp",
     "source": "github"
   },
-  "version": "1.0.5",
+  "version": "1.1.0",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/nirholas/bnbchain-mcp/main/docs/content/assets/logo.svg",
@@ -18,7 +18,7 @@
     {
       "registryType": "npm",
       "identifier": "@nirholas/bnbchain-mcp",
-      "version": "1.0.5",
+      "version": "1.1.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
