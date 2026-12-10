@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Domains: `check_ens_availability` called a name available when it did not resolve to an address (a registered name with no address record) and when the RPC call failed outright. It now asks the ENS `.eth` registrar (`available` and `nameExpires`), returns the expiry of a taken name, and reports a failed call as an error.
 - Governance: `calculate_proposal_id` hashed a JSON string and returned an id no Governor would use, while claiming to match OpenZeppelin. It now computes `keccak256(abi.encode(targets, values, calldatas, descriptionHash))` and returns the id as a uint256 (decimal and hex); the test pins it to the value the live ENS Governor returns for the same arguments.
 - Swap: `get_dex_liquidity` returned a placeholder message. It now reads the pair's reserves on chain (router `factory()`, factory `getPair`, pair `getReserves`, token decimals and symbols) from every configured Uniswap V2 style DEX on the network, or the one named by `dex`, and reports the DEXes that have no pair.
 - Swap: `get_swap_quote` reported a constant `"< 1%"` price impact. It now measures it from the router (the quote for the full amount against a quote for a thousandth of it) and returns `null` with a note when the trade is too small to measure. `get_price_impact` uses the same exact integer calculation instead of floating point.

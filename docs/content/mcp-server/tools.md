@@ -916,7 +916,7 @@ Get the avatar URL for an ENS name.
 
 ### `check_ens_availability`
 
-Check if an ENS name is available for registration.
+Check if a .eth name can be registered, by asking the ENS .eth registrar on Ethereum mainnet (not by whether the name resolves to an address). Returns the expiry date of a taken name.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

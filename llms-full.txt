@@ -158,7 +158,7 @@ Every EVM tool takes `network` (default `bsc`). Signing tools take `privateKey`,
 - `reverse_resolve_address`: Get the ENS name for an Ethereum address (reverse lookup). Parameters: `address`, `network`.
 - `get_ens_text_records`: Get text records for an ENS name (avatar, twitter, email, etc.). Parameters: `name`, `records`.
 - `get_ens_avatar`: Get the avatar URL for an ENS name. Parameters: `name`.
-- `check_ens_availability`: Check if an ENS name is available for registration. Parameters: `name`.
+- `check_ens_availability`: Check if a .eth name can be registered, by asking the ENS .eth registrar on Ethereum mainnet (not by whether the name resolves to an address). Returns the expiry date of a taken name. Parameters: `name`.
 - `get_ens_name_details`: Get comprehensive details about an ENS name. Parameters: `name`.
 - `batch_resolve_addresses`: Reverse resolve multiple addresses to ENS names. Parameters: `addresses`.
 

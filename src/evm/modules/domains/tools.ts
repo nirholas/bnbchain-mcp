@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Address } from "viem"
+import { keccak256, toBytes, type Address } from "viem"
 import { namehash, normalize } from "viem/ens"
 import { z } from "zod"
 
@@ -37,6 +37,25 @@ const ENS_CONTRACTS: Record<number, { registry: Address }> = {
   5: { registry: "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e" }, // Goerli
   11155111: { registry: "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e" } // Sepolia
 }
+
+// BaseRegistrarImplementation, the owner of every .eth second-level name
+const ETH_REGISTRAR: Address = "0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85"
+const ETH_REGISTRAR_ABI = [
+  {
+    name: "available",
+    type: "function",
+    stateMutability: "view",
+    inputs: [{ name: "id", type: "uint256" }],
+    outputs: [{ name: "", type: "bool" }]
+  },
+  {
+    name: "nameExpires",
+    type: "function",
+    stateMutability: "view",
+    inputs: [{ name: "id", type: "uint256" }],
+    outputs: [{ name: "", type: "uint256" }]
+  }
+] as const
 
 export function registerDomainsTools(server: McpServer) {
   // Resolve ENS name to address
@@ -183,36 +202,40 @@ export function registerDomainsTools(server: McpServer) {
   // Check ENS name availability
   server.tool(
     "check_ens_availability",
-    "Check if an ENS name is available for registration",
+    "Check if a .eth name can be registered, by asking the ENS .eth registrar on Ethereum mainnet (not by whether the name resolves to an address). Returns the expiry date of a taken name.",
     {
       name: z.string().describe("ENS name to check (without .eth)")
     },
     async ({ name }) => {
       try {
+        const normalizedName = normalize(name.endsWith(".eth") ? name : `${name}.eth`)
+        const label = normalizedName.slice(0, -".eth".length)
+        if (label.includes(".")) {
+          return mcpToolRes.error(new Error(`${normalizedName} is a subname; only second-level .eth names are registered here`), "checking ENS availability")
+        }
+        if ([...label].length < 3) {
+          return mcpToolRes.success({
+            name: normalizedName,
+            available: false,
+            expiresAt: null,
+            reason: ".eth names shorter than 3 characters cannot be registered"
+          })
+        }
+
         const publicClient = getPublicClient("ethereum")
-        const fullName = name.endsWith(".eth") ? name : `${name}.eth`
-        const normalizedName = normalize(fullName)
-        
-        // Try to resolve - if it fails or returns null, might be available
-        const address = await publicClient.getEnsAddress({ name: normalizedName })
-        
+        const tokenId = BigInt(keccak256(toBytes(label)))
+        const [available, expires] = await Promise.all([
+          publicClient.readContract({ address: ETH_REGISTRAR, abi: ETH_REGISTRAR_ABI, functionName: "available", args: [tokenId] }),
+          publicClient.readContract({ address: ETH_REGISTRAR, abi: ETH_REGISTRAR_ABI, functionName: "nameExpires", args: [tokenId] })
+        ])
+
         return mcpToolRes.success({
           name: normalizedName,
-          isRegistered: !!address,
-          currentOwner: address || null,
-          available: !address,
-          note: address 
-            ? "This name is already registered" 
-            : "Name may be available (verify on ENS app)"
+          available,
+          expiresAt: expires > 0n ? new Date(Number(expires) * 1000).toISOString() : null
         })
       } catch (error) {
-        // If resolution fails completely, name might be available
-        return mcpToolRes.success({
-          name: name.endsWith(".eth") ? name : `${name}.eth`,
-          isRegistered: false,
-          available: true,
-          note: "Name appears to be available (verify on ENS app)"
-        })
+        return mcpToolRes.error(error, "checking ENS availability")
       }
     }
   )
