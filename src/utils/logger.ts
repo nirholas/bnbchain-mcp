@@ -30,7 +30,8 @@ class Logger {
   ): string {
     const timestamp = new Date().toISOString()
     const metaStr = meta
-      ? " " + util.inspect(meta, { depth: 5, colors: true })
+      ? " " +
+        util.inspect(meta, { depth: 5, colors: Boolean(process.stderr.isTTY) })
       : ""
     return `[${timestamp}] ${level}: ${message}${metaStr}`
   }
@@ -39,28 +40,35 @@ class Logger {
     this.currentLevel = LogLevel[level]
   }
 
-  static debug(message: string, meta?: any) {
-    if (this.shouldLog(LogLevel.DEBUG)) {
-      console.debug(this.formatMessage("DEBUG", message, meta))
+  /**
+   * Every level goes to stderr. On the stdio transport stdout carries the
+   * JSON-RPC frames, so a log line there would corrupt the protocol stream.
+   */
+  private static write(
+    level: LogLevel,
+    name: LogLevelStrings,
+    message: string,
+    meta?: any
+  ) {
+    if (this.shouldLog(level)) {
+      process.stderr.write(this.formatMessage(name, message, meta) + "\n")
     }
+  }
+
+  static debug(message: string, meta?: any) {
+    this.write(LogLevel.DEBUG, "DEBUG", message, meta)
   }
 
   static info(message: string, meta?: any) {
-    if (this.shouldLog(LogLevel.INFO)) {
-      console.info(this.formatMessage("INFO", message, meta))
-    }
+    this.write(LogLevel.INFO, "INFO", message, meta)
   }
 
   static warn(message: string, meta?: any) {
-    if (this.shouldLog(LogLevel.WARN)) {
-      console.warn(this.formatMessage("WARN", message, meta))
-    }
+    this.write(LogLevel.WARN, "WARN", message, meta)
   }
 
   static error(message: string, meta?: any) {
-    if (this.shouldLog(LogLevel.ERROR)) {
-      console.error(this.formatMessage("ERROR", message, meta))
-    }
+    this.write(LogLevel.ERROR, "ERROR", message, meta)
   }
 
   static getLevel(): LogLevelStrings {

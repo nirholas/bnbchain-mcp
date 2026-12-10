@@ -1,16 +1,16 @@
 /**
  * The published entry point (build/index.js) must honour the transports the
  * README documents and report the package version, not a hardcoded one.
+ * The build is produced once by test/global-setup.ts.
  */
-import { execFileSync, spawn, type ChildProcess } from "node:child_process"
+import { spawn, type ChildProcess } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { createServer } from "node:net"
 import { fileURLToPath } from "node:url"
-import { afterEach, beforeAll, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vitest"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
-const root = fileURLToPath(new URL("..", import.meta.url))
 const entry = fileURLToPath(new URL("../build/index.js", import.meta.url))
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }
 
@@ -39,10 +39,6 @@ async function waitForHealth(url: string, child: ChildProcess): Promise<Response
 }
 
 let child: ChildProcess | undefined
-
-beforeAll(() => {
-  execFileSync("npm", ["run", "build"], { cwd: root, stdio: "ignore" })
-}, 180_000)
 
 afterEach(() => {
   child?.kill()
