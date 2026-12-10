@@ -1,10 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Address, Hex } from "viem"
+import { formatUnits, getAddress, isAddress, type Address, type Hex, type PublicClient } from "viem"
 import { privateKeyToAccount } from "viem/accounts"
 import { z } from "zod"
 
 import { getPublicClient, getWalletClient } from "@/evm/services/clients.js"
-import { mcpToolRes } from "@/utils/helper.js"
+import { errorMessage, mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam, privateKeyParam } from "../common/types.js"
 
 // Popular DEX Router addresses by chain
@@ -56,8 +56,53 @@ const ERC20_ABI = [
   }
 ] as const
 
+// Uniswap V2 factory, pair and token reads used by get_dex_liquidity
+const V2_FACTORY_ABI = [
+  {
+    name: "getPair",
+    type: "function",
+    stateMutability: "view",
+    inputs: [
+      { name: "tokenA", type: "address" },
+      { name: "tokenB", type: "address" }
+    ],
+    outputs: [{ name: "pair", type: "address" }]
+  }
+] as const
+
+const V2_PAIR_ABI = [
+  { name: "token0", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+  { name: "token1", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+  { name: "totalSupply", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "uint256" }] },
+  {
+    name: "getReserves",
+    type: "function",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [
+      { name: "reserve0", type: "uint112" },
+      { name: "reserve1", type: "uint112" },
+      { name: "blockTimestampLast", type: "uint32" }
+    ]
+  }
+] as const
+
+const ERC20_METADATA_ABI = [
+  { name: "symbol", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "string" }] },
+  { name: "decimals", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "uint8" }] }
+] as const
+
+const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000"
+
 // Uniswap V2 Router ABI
 const UNISWAP_V2_ROUTER_ABI = [
+  {
+    name: "factory",
+    type: "function",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "address" }]
+  },
   {
     name: "getAmountsOut",
     type: "function",
@@ -108,6 +153,40 @@ const UNISWAP_V2_ROUTER_ABI = [
   }
 ] as const
 
+/**
+ * Price impact of selling amountIn along path on a V2 router, as a percentage
+ * with four decimals. The reference price is the router's own quote for a
+ * thousandth of the trade, so the pool fee cancels out and only the move of the
+ * price caused by the trade size remains. Returns null when the trade is too
+ * small to probe (under 1000 units) or the probe quotes zero output.
+ */
+export async function measurePriceImpact(
+  client: PublicClient,
+  router: Address,
+  path: Address[],
+  amountIn: bigint
+): Promise<{ percent: string; fullAmountOut: bigint } | { percent: null; fullAmountOut: bigint }> {
+  const full = await client.readContract({ address: router, abi: UNISWAP_V2_ROUTER_ABI, functionName: "getAmountsOut", args: [amountIn, path] })
+  const fullAmountOut = full[full.length - 1]
+  const probeIn = amountIn / 1000n
+  if (probeIn === 0n) return { percent: null, fullAmountOut }
+  const probe = await client.readContract({ address: router, abi: UNISWAP_V2_ROUTER_ABI, functionName: "getAmountsOut", args: [probeIn, path] })
+  const probeOut = probe[probe.length - 1]
+  if (probeOut === 0n) return { percent: null, fullAmountOut }
+  const ratioMicro = (fullAmountOut * probeIn * 1_000_000n) / (probeOut * amountIn)
+  const impactMicro = ratioMicro >= 1_000_000n ? 0n : 1_000_000n - ratioMicro
+  return { percent: (Number(impactMicro) / 10_000).toFixed(4), fullAmountOut }
+}
+
+function resolveRouters(network: string, dex?: string): Array<[string, Address]> | string {
+  const routers = DEX_ROUTERS[network]
+  if (!routers) return `No DEXes are configured for ${network}. Networks with DEXes: ${Object.keys(DEX_ROUTERS).join(", ")}.`
+  if (!dex) return Object.entries(routers)
+  const router = routers[dex.toLowerCase()]
+  if (!router) return `No DEX named "${dex}" on ${network}. Available: ${Object.keys(routers).join(", ")}.`
+  return [[dex.toLowerCase(), router]]
+}
+
 export function registerSwapTools(server: McpServer) {
   // Get swap quote
   server.tool(
@@ -136,28 +215,19 @@ export function registerSwapTools(server: McpServer) {
         // Get quote from router
         const path = [tokenIn as Address, tokenOut as Address]
         
-        const amounts = await client.readContract({
-          address: routerAddress,
-          abi: UNISWAP_V2_ROUTER_ABI,
-          functionName: "getAmountsOut",
-          args: [BigInt(amountIn), path]
-        })
-
-        const amountOut = amounts[amounts.length - 1]
-        
-        // Calculate price impact (simplified)
-        const priceImpact = "< 1%" // Would need liquidity data for accurate calculation
+        const { percent, fullAmountOut } = await measurePriceImpact(client, routerAddress, path, BigInt(amountIn))
 
         return mcpToolRes.success({
           tokenIn,
           tokenOut,
           amountIn,
-          amountOut: amountOut.toString(),
+          amountOut: fullAmountOut.toString(),
           router: routerAddress,
           dex: dex || "default",
           network,
           chainId,
-          priceImpact,
+          priceImpact: percent === null ? null : `${percent}%`,
+          ...(percent === null ? { priceImpactNote: "Trade too small to measure price impact (under 1000 units of the input token)." } : {}),
           path
         })
       } catch (error) {
@@ -312,24 +382,78 @@ export function registerSwapTools(server: McpServer) {
   // Get DEX liquidity
   server.tool(
     "get_dex_liquidity",
-    "Get liquidity information for a trading pair on a DEX",
+    "Read the on-chain reserves of a token pair from Uniswap V2 style DEXes (router factory, then pair contract). Returns each token's reserve, the LP token supply and the pool price. Without dex, every configured DEX on the network is queried.",
     {
       tokenA: z.string().describe("First token address"),
       tokenB: z.string().describe("Second token address"),
       network: defaultNetworkParam,
-      dex: z.string().optional().describe("DEX to query")
+      dex: z.string().optional().describe("DEX to query (see get_supported_dexs). Defaults to all DEXes on the network.")
     },
     async ({ tokenA, tokenB, network, dex }) => {
       try {
-        // This would typically query the pair contract
-        // Simplified implementation
-        return mcpToolRes.success({
-          tokenA,
-          tokenB,
-          network,
-          dex: dex || "default",
-          message: "Liquidity query - pair contract lookup needed for detailed reserves"
-        })
+        if (!isAddress(tokenA) || !isAddress(tokenB)) {
+          return mcpToolRes.error(new Error("tokenA and tokenB must be token contract addresses"), "getting DEX liquidity")
+        }
+        const a = getAddress(tokenA)
+        const b = getAddress(tokenB)
+        if (a === b) return mcpToolRes.error(new Error("tokenA and tokenB must be different tokens"), "getting DEX liquidity")
+        const routers = resolveRouters(network, dex)
+        if (typeof routers === "string") return mcpToolRes.error(new Error(routers), "getting DEX liquidity")
+
+        const client = getPublicClient(network)
+        const describeToken = async (address: Address) => {
+          const decimals = await client.readContract({ address, abi: ERC20_METADATA_ABI, functionName: "decimals" })
+          // Some tokens return bytes32 for symbol(); the symbol is informational only.
+          const symbol = await client.readContract({ address, abi: ERC20_METADATA_ABI, functionName: "symbol" }).catch(() => null)
+          return { address, symbol, decimals }
+        }
+        const [metaA, metaB] = await Promise.all([describeToken(a), describeToken(b)])
+
+        const pools: Array<Record<string, unknown>> = []
+        const unavailable: Array<{ dex: string; reason: string }> = []
+        for (const [dexName, router] of routers) {
+          try {
+            const factory = await client.readContract({ address: router, abi: UNISWAP_V2_ROUTER_ABI, functionName: "factory" })
+            const pair = await client.readContract({ address: factory, abi: V2_FACTORY_ABI, functionName: "getPair", args: [a, b] })
+            if (pair === ZERO_ADDRESS) {
+              unavailable.push({ dex: dexName, reason: "no pair exists for these tokens" })
+              continue
+            }
+            const [token0, [reserve0, reserve1, blockTimestampLast], lpTotalSupply] = await Promise.all([
+              client.readContract({ address: pair, abi: V2_PAIR_ABI, functionName: "token0" }),
+              client.readContract({ address: pair, abi: V2_PAIR_ABI, functionName: "getReserves" }),
+              client.readContract({ address: pair, abi: V2_PAIR_ABI, functionName: "totalSupply" })
+            ])
+            const [reserveA, reserveB] = getAddress(token0) === a ? [reserve0, reserve1] : [reserve1, reserve0]
+            // Price of one tokenA in tokenB, from the reserves: (reserveB / 10^decB) / (reserveA / 10^decA).
+            const priceOfAInB =
+              reserveA === 0n
+                ? null
+                : formatUnits((reserveB * 10n ** BigInt(metaA.decimals) * 10n ** 18n) / (reserveA * 10n ** BigInt(metaB.decimals)), 18)
+            pools.push({
+              dex: dexName,
+              router,
+              factory,
+              pair,
+              tokenA: { ...metaA, reserve: reserveA.toString(), reserveFormatted: formatUnits(reserveA, metaA.decimals) },
+              tokenB: { ...metaB, reserve: reserveB.toString(), reserveFormatted: formatUnits(reserveB, metaB.decimals) },
+              priceOfAInB,
+              lpTotalSupply: lpTotalSupply.toString(),
+              reservesUpdatedAt: new Date(blockTimestampLast * 1000).toISOString()
+            })
+          } catch (error) {
+            unavailable.push({ dex: dexName, reason: `could not read a V2 pair: ${errorMessage(error).split("\n")[0]}` })
+          }
+        }
+
+        if (pools.length === 0) {
+          const detail = unavailable.map((u) => `${u.dex}: ${u.reason}`).join("; ")
+          return mcpToolRes.error(
+            new Error(`No pair found for ${a} and ${b} on ${network} (searched ${routers.map(([name]) => name).join(", ")}). ${detail}`),
+            "getting DEX liquidity"
+          )
+        }
+        return mcpToolRes.success({ network, tokenA: a, tokenB: b, pools, unavailable })
       } catch (error) {
         return mcpToolRes.error(error, "getting DEX liquidity")
       }
@@ -351,36 +475,26 @@ export function registerSwapTools(server: McpServer) {
         const client = getPublicClient(network)
         const networkRouters = DEX_ROUTERS[network] || DEX_ROUTERS.ethereum
         const routerAddress = Object.values(networkRouters)[0]
-        
-        const path = [tokenIn as Address, tokenOut as Address]
-        
-        // Get quote for small amount (baseline price)
-        const smallAmount = BigInt(amountIn) / BigInt(1000)
-        const smallAmounts = await client.readContract({
-          address: routerAddress,
-          abi: UNISWAP_V2_ROUTER_ABI,
-          functionName: "getAmountsOut",
-          args: [smallAmount, path]
-        })
-        
-        // Get quote for full amount
-        const fullAmounts = await client.readContract({
-          address: routerAddress,
-          abi: UNISWAP_V2_ROUTER_ABI,
-          functionName: "getAmountsOut",
-          args: [BigInt(amountIn), path]
-        })
-
-        const baselinePrice = Number(smallAmounts[1]) / Number(smallAmount)
-        const actualPrice = Number(fullAmounts[1]) / Number(amountIn)
-        const priceImpact = ((baselinePrice - actualPrice) / baselinePrice) * 100
+        const { percent, fullAmountOut } = await measurePriceImpact(
+          client,
+          routerAddress,
+          [tokenIn as Address, tokenOut as Address],
+          BigInt(amountIn)
+        )
+        if (percent === null) {
+          return mcpToolRes.error(
+            new Error("trade is too small to measure price impact (under 1000 units of the input token) or the pool quotes zero output"),
+            "calculating price impact"
+          )
+        }
+        const priceImpact = Number(percent)
 
         return mcpToolRes.success({
           tokenIn,
           tokenOut,
           amountIn,
-          expectedOutput: fullAmounts[1].toString(),
-          priceImpact: `${priceImpact.toFixed(4)}%`,
+          expectedOutput: fullAmountOut.toString(),
+          priceImpact: `${percent}%`,
           priceImpactRaw: priceImpact,
           warning: priceImpact > 5 ? "HIGH PRICE IMPACT - Consider smaller trade" : null
         })

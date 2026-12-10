@@ -67,7 +67,7 @@ Every EVM tool takes `network` (default `bsc`). Signing tools take `privateKey`,
 - `get_swap_quote`: Get a swap quote for exchanging tokens. Returns expected output amount and price impact. Parameters: `tokenIn`, `tokenOut`, `amountIn`, `network`, `dex`.
 - `execute_swap`: Execute a token swap on a DEX. Parameters: `tokenIn`, `tokenOut`, `amountIn`, `minAmountOut`, `network`, `privateKey`, `dex`, `deadline`.
 - `get_best_route`: Find the optimal swap route across multiple DEXs for the best price. Parameters: `tokenIn`, `tokenOut`, `amountIn`, `network`.
-- `get_dex_liquidity`: Get liquidity information for a trading pair on a DEX. Parameters: `tokenA`, `tokenB`, `network`, `dex`.
+- `get_dex_liquidity`: Read the on-chain reserves of a token pair from Uniswap V2 style DEXes (router factory, then pair contract). Returns each token's reserve, the LP token supply and the pool price. Without dex, every configured DEX on the network is queried. Parameters: `tokenA`, `tokenB`, `network`, `dex`.
 - `get_price_impact`: Calculate the price impact for a given trade size. Parameters: `tokenIn`, `tokenOut`, `amountIn`, `network`.
 - `get_supported_dexs`: List all supported DEXs on a specific network. Parameters: `network`.
 

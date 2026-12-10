@@ -300,14 +300,14 @@ Find the optimal swap route across multiple DEXs for the best price.
 
 ### `get_dex_liquidity`
 
-Get liquidity information for a trading pair on a DEX.
+Read the on-chain reserves of a token pair from Uniswap V2 style DEXes (router factory, then pair contract). Returns each token's reserve, the LP token supply and the pool price. Without dex, every configured DEX on the network is queried.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `tokenA` | string | yes | First token address |
 | `tokenB` | string | yes | Second token address |
 | `network` | string | no | Network name (e.g. 'bsc', 'opbnb', 'ethereum', 'base', etc.) or chain ID. Supports others main popular networks. Defaults to BSC mainnet. Default: `"bsc"`. |
-| `dex` | string | no | DEX to query |
+| `dex` | string | no | DEX to query (see get_supported_dexs). Defaults to all DEXes on the network. |
 
 ### `get_price_impact`
 

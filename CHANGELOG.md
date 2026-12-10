@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Swap: `get_dex_liquidity` returned a placeholder message. It now reads the pair's reserves on chain (router `factory()`, factory `getPair`, pair `getReserves`, token decimals and symbols) from every configured Uniswap V2 style DEX on the network, or the one named by `dex`, and reports the DEXes that have no pair.
+- Swap: `get_swap_quote` reported a constant `"< 1%"` price impact. It now measures it from the router (the quote for the full amount against a quote for a thousandth of it) and returns `null` with a note when the trade is too small to measure. `get_price_impact` uses the same exact integer calculation instead of floating point.
 - Tool failures are now flagged `isError: true` in the MCP result. They came back as ordinary text starting with "Error", so a client could not tell a failure from a result.
 - Logging: every log line now goes to stderr (stdout carries only MCP frames), received messages are logged at DEBUG instead of ERROR, startup and shutdown at INFO, and colour codes are off when stderr is not a terminal. `LOG_LEVEL` controls verbosity.
 - Prompts: the 26 prompts that take arguments failed at `prompts/get` with `keyValidator._parse is not a function`; they now declare real zod argument schemas.
