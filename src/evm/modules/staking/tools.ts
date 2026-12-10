@@ -417,48 +417,37 @@ export function registerStakingTools(server: McpServer) {
       try {
         const publicClient = getPublicClient(network)
         
-        // Get reward rate
-        let rewardRate = 0n
-        try {
-          rewardRate = await publicClient.readContract({
-            address: stakingContract as Address,
-            abi: STAKING_ABI,
-            functionName: "rewardRate"
-          })
-        } catch {
-          // staking contracts differ in which getters they expose; the default stays
-        }
+        // Staking contracts differ in which getters they expose, so a failed
+        // read is reported, not turned into a zero.
+        const read = (functionName: "rewardRate" | "totalSupply") =>
+          publicClient
+            .readContract({ address: stakingContract as Address, abi: STAKING_ABI, functionName })
+            .catch(() => null)
+        const [rewardRate, totalStaked] = await Promise.all([read("rewardRate"), read("totalSupply")])
 
-        // Get total staked
-        let totalStaked = 0n
-        try {
-          totalStaked = await publicClient.readContract({
-            address: stakingContract as Address,
-            abi: STAKING_ABI,
-            functionName: "totalSupply"
-          })
-        } catch {
-          // staking contracts differ in which getters they expose; the default stays
-        }
-
-        // Calculate APR (simplified - assumes 1:1 token value)
-        // APR = (rewardRate * secondsPerYear / totalStaked) * 100
-        const secondsPerYear = 365n * 24n * 60n * 60n
-        let apr = "0"
-        
-        if (totalStaked > 0n && rewardRate > 0n) {
-          const yearlyRewards = rewardRate * secondsPerYear
-          apr = ((Number(yearlyRewards) / Number(totalStaked)) * 100).toFixed(2)
+        const missing = [rewardRate === null ? "rewardRate()" : null, totalStaked === null ? "totalSupply()" : null].filter(Boolean)
+        let apr: string | null = null
+        let note = "APR is estimated from rewardRate and totalSupply and assumes the reward token and the staked token have the same value"
+        if (missing.length > 0) {
+          note = `The contract does not expose ${missing.join(" and ")}, so APR cannot be calculated from it`
+        } else if (totalStaked === 0n) {
+          apr = "0.00"
+          note = "Nothing is staked in this contract, so there is no APR to report"
+        } else {
+          // APR = rewardRate * secondsPerYear / totalStaked, in basis points to stay in integer math
+          const secondsPerYear = 365n * 24n * 60n * 60n
+          const bps = (rewardRate! * secondsPerYear * 10_000n) / totalStaked!
+          apr = (Number(bps) / 100).toFixed(2)
         }
 
         return mcpToolRes.success({
           network,
           stakingContract,
-          rewardRate: rewardRate.toString(),
-          rewardRatePerSecond: formatUnits(rewardRate, 18),
-          totalStaked: totalStaked.toString(),
-          estimatedAPR: `${apr}%`,
-          note: "APR is estimated and assumes 1:1 token value ratio"
+          rewardRate: rewardRate?.toString() ?? null,
+          rewardRatePerSecond: rewardRate === null ? null : formatUnits(rewardRate, 18),
+          totalStaked: totalStaked?.toString() ?? null,
+          estimatedAPR: apr === null ? null : `${apr}%`,
+          note
         })
       } catch (error) {
         return mcpToolRes.error(error, "calculating staking APR")
