@@ -72,7 +72,11 @@
 
 ## 🌟 What is BNB Chain MCP?
 
-**BNB Chain MCP** is a Model Context Protocol (MCP) server optimized for BNB Chain and opBNB, while also supporting other EVM-compatible blockchains. It enables AI assistants like Claude, ChatGPT, and Cursor to interact with blockchain networks through natural language.
+**BNB Chain MCP** is a Model Context Protocol (MCP) server optimized for BNB Chain and opBNB, while also supporting other EVM-compatible blockchains. It gives AI assistants like Claude, ChatGPT, and Cursor 118 tools for blocks, tokens, swaps, bridges, staking, lending, governance, security checks and BNB Greenfield storage, over stdio, Streamable HTTP (`--http`) or SSE (`--sse`).
+
+```bash
+npx -y @nirholas/bnbchain-mcp@latest
+```
 
 ### Why BNB Chain MCP?
 
@@ -93,7 +97,7 @@
 │   │                  BNB Chain MCP Server                 │                  │
 │   │                                                       │                  │
 │   │   ┌──────────┐  ┌──────────┐  ┌──────────┐            │                  │
-│   │   │CoinGecko │  │GeckoTerm │  │DefiLlama │   ...      │                  │
+│   │   │Chainlink │  │ DEX Aggr │  │Greenfield│   ...      │                  │
 │   │   └────┬─────┘  └────┬─────┘  └────┬─────┘            │                  │
 │   └────────┼─────────────┼─────────────┼──────────────────┘                  │
 │            │             │             │                                     │
@@ -247,107 +251,33 @@ npx @nirholas/bnbchain-mcp@latest --sse
 
 ## 🛠️ Features Overview
 
-### Feature Matrix
+The server registers **118 tools** in 21 modules. This is the exact list `tools/list` returns:
 
-| Category | Features | Status |
-|----------|----------|--------|
-| **Swap/DEX** | Token swaps via 1inch, 0x, ParaSwap | ✅ |
-| **Bridge** | Cross-chain transfers via LayerZero, Stargate | ✅ |
-| **Gas** | Gas prices across chains, EIP-1559 suggestions | ✅ |
-| **Multicall** | Batch read/write operations | ✅ |
-| **Events/Logs** | Query historical events, decode logs | ✅ |
-| **Security** | Rug pull detection, honeypot check, GoPlus integration | ✅ |
-| **Staking** | Liquid staking (Lido), LP farming | ✅ |
-| **Signatures** | Sign messages, verify signatures, EIP-712 | ✅ |
-| **Lending** | Aave/Compound positions, borrow rates | ✅ |
-| **Price Feeds** | Historical prices, TWAP, oracle aggregation | ✅ |
-| **Portfolio** | Track holdings across chains | ✅ |
-| **Governance** | Snapshot votes, on-chain proposals | ✅ |
-| **Deployment** | Deploy contracts, CREATE2, upgradeable proxies | ✅ |
-| **MEV Protection** | Flashbots Protect, private transactions | ✅ |
-| **ENS/Domains** | Register, transfer, renew, set records | ✅ |
-| **Market Data** | CoinGecko prices, OHLCV, trending | ✅ |
-| **DeFi Analytics** | DefiLlama TVL, yields, fees, protocols | ✅ |
-| **Social Sentiment** | LunarCrush metrics, influencers, trending | ✅ |
-| **DEX Analytics** | GeckoTerminal pools, trades, OHLCV | ✅ |
+| Module | Tools | Tool names |
+|--------|-------|------------|
+| Blocks | 3 | `get_block_by_hash`, `get_block_by_number`, `get_latest_block` |
+| Contracts | 3 | `is_contract`, `read_contract`, `write_contract` |
+| Network | 2 | `get_chain_info`, `get_supported_networks` |
+| Tokens | 4 | `get_erc20_token_info`, `get_native_balance`, `get_erc20_balance`, `create_erc20_token` |
+| Transactions | 1 | `get_transaction` |
+| Wallet | 4 | `get_address_from_private_key`, `transfer_native_token`, `approve_token_spending`, `transfer_erc20` |
+| NFT | 4 | `get_nft_info`, `get_erc1155_token_metadata`, `transfer_nft`, `transfer_erc1155` |
+| Swap / DEX (1inch, 0x, ParaSwap, PancakeSwap, Uniswap) | 6 | `get_swap_quote`, `execute_swap`, `get_best_route`, `get_dex_liquidity`, `get_price_impact`, `get_supported_dexs` |
+| Bridge (LayerZero, Stargate, Wormhole, Across) | 6 | `get_bridge_quote`, `execute_bridge`, `get_bridge_status`, `get_supported_bridges`, `estimate_bridge_time`, `get_bridge_fees` |
+| Gas | 7 | `get_gas_price`, `get_gas_prices_all_chains`, `get_eip1559_fees`, `estimate_gas`, `get_standard_gas_limits`, `calculate_tx_cost`, `get_gas_history` |
+| Multicall | 6 | `execute_multicall`, `get_multi_token_balances`, `get_multi_token_info`, `get_multi_native_balances`, `encode_call_data`, `batch_check_allowances` |
+| Events / Logs | 7 | `get_contract_logs`, `get_erc20_transfers`, `get_approval_events`, `get_logs_by_topic`, `get_event_topics`, `calculate_event_signature`, `get_recent_events` |
+| Security | 6 | `analyze_token_security`, `check_approval_risks`, `check_contract_bytecode`, `simulate_transaction`, `check_address_type`, `decode_transaction_data` |
+| Staking (Lido, Rocket Pool, PancakeSwap) | 6 | `get_staking_position`, `stake_tokens`, `unstake_tokens`, `claim_staking_rewards`, `get_staking_apr`, `get_staking_protocols` |
+| Signatures (EIP-191, EIP-712, permits) | 7 | `sign_message`, `verify_message_signature`, `sign_typed_data`, `verify_typed_data_signature`, `hash_message`, `create_permit_signature`, `recover_signer` |
+| Lending (Aave, Compound) | 4 | `get_lending_position`, `get_lending_rates`, `get_lending_protocols`, `calculate_health_factor` |
+| Price Feeds (Chainlink, Uniswap pools) | 6 | `get_chainlink_price`, `get_available_price_feeds`, `get_custom_price_feed`, `get_multiple_prices`, `get_uniswap_pool_price`, `check_price_feed_health` |
+| Portfolio | 5 | `get_portfolio_overview`, `get_token_balance`, `get_multichain_portfolio`, `get_wallet_activity`, `calculate_portfolio_allocation` |
+| Domains (ENS, SPACE ID) | 7 | `resolve_ens_name`, `reverse_resolve_address`, `get_ens_text_records`, `get_ens_avatar`, `check_ens_availability`, `get_ens_name_details`, `batch_resolve_addresses` |
+| Governance (Snapshot, on-chain) | 6 | `get_proposal_details`, `cast_vote`, `get_voting_power`, `get_governance_params`, `check_vote_eligibility`, `calculate_proposal_id` |
+| BNB Greenfield storage | 18 | `gnfd_get_account_balance`, `gnfd_get_all_sps`, `gnfd_create_bucket`, `gnfd_create_file`, `gnfd_create_folder`, `gnfd_list_buckets`, `gnfd_list_objects`, `gnfd_delete_object`, `gnfd_delete_bucket`, `gnfd_get_bucket_info`, `gnfd_get_bucket_full_info`, `gnfd_get_object_info`, `gnfd_download_object`, `gnfd_get_payment_accounts`, `gnfd_create_payment_account`, `gnfd_deposit_to_payment`, `gnfd_withdraw_from_payment`, `gnfd_get_payment_account_info` |
 
-### Tool Categories
-
-<details>
-<summary><strong>🔗 Core Blockchain (45+ tools)</strong></summary>
-
-| Tool | Description |
-|------|-------------|
-| `get_chain_info` | Get chain ID, block number, gas price |
-| `get_block` | Get block by number or hash |
-| `get_transaction` | Get transaction details and receipt |
-| `send_transaction` | Send native token transfer |
-| `estimate_gas` | Estimate gas for transaction |
-| `get_balance` | Get native/token balance |
-| `call_contract` | Call view/pure contract functions |
-| ... | [See full list →](https://bnbchain-mcp.modelcontextprotocol.name/api/tools/network-tools/) |
-
-</details>
-
-<details>
-<summary><strong>💰 Token Operations (30+ tools)</strong></summary>
-
-| Tool | Description |
-|------|-------------|
-| `get_token_info` | Get name, symbol, decimals, supply |
-| `get_token_balance` | Get token balance for address |
-| `transfer_token` | Transfer ERC-20 tokens |
-| `approve_token` | Approve spending allowance |
-| `get_nft_metadata` | Get NFT metadata and traits |
-| `transfer_nft` | Transfer ERC-721 NFT |
-| ... | [See full list →](https://bnbchain-mcp.modelcontextprotocol.name/api/tools/tokens-tools/) |
-
-</details>
-
-<details>
-<summary><strong>🏦 DeFi (50+ tools)</strong></summary>
-
-| Tool | Description |
-|------|-------------|
-| `get_swap_quote` | Get swap quote from DEX aggregators |
-| `execute_swap` | Execute token swap |
-| `add_liquidity` | Add liquidity to DEX pools |
-| `get_lending_rates` | Get Aave/Compound rates |
-| `supply_to_lending` | Supply assets to lending protocol |
-| `get_farming_apy` | Get yield farming APY |
-| ... | [See full list →](https://bnbchain-mcp.modelcontextprotocol.name/api/tools/swap-tools/) |
-
-</details>
-
-<details>
-<summary><strong>🔒 Security (15+ tools)</strong></summary>
-
-| Tool | Description |
-|------|-------------|
-| `check_token_security` | GoPlus token security analysis |
-| `detect_honeypot` | Check if token is honeypot |
-| `check_rug_pull` | Assess rug pull risk |
-| `get_holder_distribution` | Get top holder breakdown |
-| `check_contract_verified` | Verify contract source |
-| `screen_address` | Check address risk score |
-| ... | [See full list →](https://bnbchain-mcp.modelcontextprotocol.name/api/tools/security-tools/) |
-
-</details>
-
-<details>
-<summary><strong>📊 Market Data (25+ tools)</strong></summary>
-
-| Tool | Description |
-|------|-------------|
-| `get_price` | Get current token price |
-| `get_price_history` | Get historical OHLCV data |
-| `get_trending_coins` | Get trending tokens |
-| `get_tvl` | Get protocol TVL from DefiLlama |
-| `get_dex_pools` | Get DEX pool data |
-| `get_social_metrics` | Get LunarCrush sentiment |
-| ... | [See full list →](https://bnbchain-mcp.modelcontextprotocol.name/api/tools/market-data-tools/) |
-
-</details>
+Write tools (`write_contract`, `transfer_*`, `execute_swap`, `execute_bridge`, `stake_tokens`, `cast_vote`, `create_erc20_token`, `gnfd_create_*` and similar) need `PRIVATE_KEY`; every other tool is read-only.
 
 ---
 
@@ -455,14 +385,9 @@ docker run -p 3001:3001 bnb-chain-mcp --http
 
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
-| `PRIVATE_KEY` | Wallet private key for transactions | - | No (read-only without) |
-| `COINGECKO_API_KEY` | CoinGecko Pro API key | - | No |
-| `COINSTATS_API_KEY` | CoinStats API key | - | No |
-| `LUNARCRUSH_API_KEY` | LunarCrush API key | - | No |
-| `CRYPTOPANIC_API_KEY` | CryptoPanic news API key | - | No |
-| `CUSTOM_RPC_<CHAIN_ID>` | Custom RPC for specific chain | - | No |
-| `PORT` | HTTP server port | 3001 | No |
-| `LOG_LEVEL` | Logging level | info | No |
+| `PRIVATE_KEY` | Wallet private key used by write tools when a call does not pass one | - | No (read-only without) |
+| `PORT` | Port for `--http` and `--sse` modes | 3001 | No |
+| `LOG_LEVEL` | `DEBUG`, `INFO`, `WARN` or `ERROR` | `INFO` | No |
 
 ### Full Configuration Example
 
@@ -474,11 +399,7 @@ docker run -p 3001:3001 bnb-chain-mcp --http
       "args": ["-y", "@nirholas/bnbchain-mcp@latest"],
       "env": {
         "PRIVATE_KEY": "0x...",
-        "COINGECKO_API_KEY": "CG-xxx",
-        "LUNARCRUSH_API_KEY": "xxx",
-        "CUSTOM_RPC_56": "https://bsc-rpc.publicnode.com",
-        "CUSTOM_RPC_1": "https://eth-rpc.publicnode.com",
-        "LOG_LEVEL": "debug"
+        "LOG_LEVEL": "DEBUG"
       }
     }
   }
@@ -1598,9 +1519,34 @@ git push origin feature/amazing-feature
 
 ---
 
+## ❓ FAQ
+
+### What is BNB Chain MCP?
+An MCP server, published on npm as `@nirholas/bnbchain-mcp`, that gives AI clients 118 tools for BNB Chain, opBNB and other EVM networks, 18 of them for BNB Greenfield decentralized storage.
+
+### How do I run it?
+`npx -y @nirholas/bnbchain-mcp@latest` starts it over stdio for Claude Desktop, Claude Code and Cursor. `--http` serves Streamable HTTP at `http://localhost:3001/mcp` (ChatGPT Developer Mode and other remote clients); `--sse` serves the legacy SSE transport. `PORT` changes the port.
+
+### Does it need a private key?
+Only for tools that sign or send: contract writes, transfers, swaps, bridges, staking, votes, token creation and Greenfield writes. Set `PRIVATE_KEY` or pass a key in the tool call. Every other tool is read-only.
+
+### Does it need API keys?
+No. Tools read the chains through public RPC endpoints.
+
+### Which Node.js versions are supported?
+Node.js 22.20+ or 24.5+, as declared in `engines`.
+
+### Is it affiliated with BNB Chain or Binance?
+No. It is an independent open project by nirholas.
+
+### What license is it under?
+All rights reserved. See [LICENSE](LICENSE).
+
+---
+
 ## 📄 License
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+Copyright 2026 nirholas. All rights reserved. See [LICENSE](LICENSE).
 
 ---
 

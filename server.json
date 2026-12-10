@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nirholas/bnbchain-mcp",
   "title": "BNB Chain MCP",
-  "description": "Developer tools for AI crypto agents - DeFi trading, DEX swaps, smart contracts, tokens, staking",
+  "description": "MCP server for BNB Chain, opBNB and EVM networks: 118 tools, including BNB Greenfield storage.",
   "repository": {
     "url": "https://github.com/nirholas/bnbchain-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.5",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/nirholas/g1t/d9a0ee206b8136472c04384905999369f198b3c9/milady.svg",
@@ -18,29 +18,23 @@
     {
       "registryType": "npm",
       "identifier": "@nirholas/bnbchain-mcp",
-      "version": "1.0.0",
+      "version": "1.0.5",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "name": "BSC_RPC_URL",
-          "description": "BNB Smart Chain RPC endpoint URL",
+          "name": "PRIVATE_KEY",
+          "description": "Wallet private key for write tools (transfers, swaps, contract writes). Omit for read-only use.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "LOG_LEVEL",
+          "description": "Log level: DEBUG, INFO, WARN or ERROR (default INFO)",
           "isRequired": false,
           "isSecret": false
-        },
-        {
-          "name": "PRIVATE_KEY",
-          "description": "Wallet private key for signing transactions",
-          "isRequired": false,
-          "isSecret": true
-        },
-        {
-          "name": "BSCSCAN_API_KEY",
-          "description": "BscScan API key for contract verification and data",
-          "isRequired": false,
-          "isSecret": true
         }
       ]
     }
