@@ -6,8 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Logging: every log line now goes to stderr (stdout carries only MCP frames), received messages are logged at DEBUG instead of ERROR, startup and shutdown at INFO, and colour codes are off when stderr is not a terminal. `LOG_LEVEL` controls verbosity.
+- Prompts: the 26 prompts that take arguments failed at `prompts/get` with `keyValidator._parse is not a function`; they now declare real zod argument schemas.
+- Events: `get_contract_logs`, `get_erc20_transfers`, `get_approval_events`, `get_logs_by_topic` and `get_recent_events` sent no topic filter to the node (viem `getLogs` has no `topics` option), so they returned unfiltered logs. They now use `eth_getLogs` with the topics.
+- Staking: `get_staking_protocols` now shows its "no pre-configured protocols" note when a network has none.
+- Security: `check_address_type` no longer reports `isKnownScam`, which read from a list that was always empty.
+- `server.json` icon now points at this repository's logo instead of an image from an unrelated repository.
+
 ### Changed
 
+- `npm run typecheck` and `npm run lint` pass. Typecheck went from 438 errors to 0 and lint gained an ESLint 9 flat config (`eslint.config.js`).
+- `npm run dev` runs `tsup --watch` and restarts the server, because `ts-node` could not resolve the `@/` alias or the `.js` import suffixes.
+- Governance, staking and swap ABIs declare `stateMutability`, so contract reads are typed; the security audit prompt now names `check_contract_bytecode`.
 - README rewritten to match the server: removed the invented roadmap, demo output, data-source table and networks the code does not support.
 - Documentation site rebuilt around the real server (118 tools, 34 prompts). The tools and prompts references and `llms-full.txt` are generated from the running server by `scripts/generate-docs.mjs`.
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `llms.txt` now list the commands that work and the real tool count.
@@ -16,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- Unregistered code that no entry point reached: `src/modules/`, `src/vendors/`, `src/sperax/` and the deployment and mev EVM modules. It exposed no tools and is in git history.
 - Documentation pages and examples copied from another project that described tools this server does not have, the invented skills manifest (`SKILLS.md`), `.well-known/ai-plugin.json` and the fabricated demo images.
 
 ## [1.0.5] - 2026-12-10

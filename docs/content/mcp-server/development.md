@@ -10,11 +10,13 @@ git clone https://github.com/nirholas/bnbchain-mcp
 cd bnbchain-mcp
 npm ci
 npm run build     # tsup, writes build/
-npm test          # vitest; run the build first
+npm test          # vitest; builds once, then runs the suites
+npm run typecheck # tsc --noEmit
+npm run lint      # eslint over src
 npm start         # stdio server
 ```
 
-Node.js 22.20+ or 24.5+ is required. `npm run typecheck` and `npm run lint` currently fail (modules that are not registered import packages that are not installed, and there is no ESLint 9 config), so rely on the build and the tests.
+Node.js 22.20+ or 24.5+ is required. `npm run typecheck`, `npm run lint` and `npm test` all pass on `main`. `npm run dev` rebuilds with `tsup --watch` and restarts the stdio server.
 
 ## Layout
 

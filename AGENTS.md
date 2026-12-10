@@ -11,16 +11,19 @@ Guide for coding agents (Codex, Claude Code, Cursor, Copilot, Gemini) working in
 ```bash
 npm ci                          # install from package-lock.json
 npm run build                   # tsup, writes build/index.js and build/lib.js
-npm test                        # vitest; builds nothing, so run npm run build first
+npm test                        # vitest; builds once in global setup, then runs src and test suites
+npm run typecheck               # tsc --noEmit over src
+npm run lint                    # eslint 9 flat config (eslint.config.js) over src
+npm run dev                     # tsup --watch, restarts the stdio server on each rebuild
 npm start                       # stdio server from build/
 npm run start:http              # Streamable HTTP on PORT (default 3001), endpoint /mcp, health at /health
 npm run start:sse               # SSE on PORT, endpoints /sse and /messages
 node scripts/generate-docs.mjs  # after build: rewrites the tools/prompts docs and llms-full.txt from tools/list
 ```
 
-`npm test` runs `src/bnb.test.ts` and `test/entrypoint.test.ts`, which start `build/index.js` as a child process and check the transports and the reported version. Always build before testing.
+`npm test` runs `src/bnb.test.ts` and everything under `test/`. The global setup builds `build/` once, then the suites start `build/index.js` as a child process to check the transports, the reported version, logging on stderr and that every prompt can be fetched, and unit-test the event topic filter. `typecheck`, `lint` and `test` all pass; keep them passing.
 
-Known broken, do not rely on them: `npm run typecheck` fails (several modules that are not registered, plus `src/vendors`, import packages that are not installed or violate the SDK types) and `npm run lint` fails because there is no ESLint 9 flat config. `npm run dev` runs `ts-node src/index.ts`, which cannot resolve the `@/` path alias; use build then start instead.
+The server writes logs to stderr only (stdout carries MCP frames on stdio). Verbosity comes from `LOG_LEVEL`; received messages are logged at DEBUG.
 
 ## Layout
 
@@ -37,7 +40,7 @@ Known broken, do not rely on them: `npm run typecheck` fails (several modules th
 | `server.json`, `glama.json` | MCP Registry and Glama listings. |
 | `plugins/bnbchain-mcp/`, `.claude-plugin/` | Claude Code plugin and marketplace manifest. |
 
-Code in `src/modules/`, `src/vendors/`, `src/sperax/`, `src/evm/modules/deployment/` and `src/evm/modules/mev/` is not registered by the server and exposes no tools. Do not document tools from it.
+Everything under `src/` is reachable from `src/index.ts` or `src/lib.ts`. The earlier unregistered code (`src/modules/`, `src/vendors/`, `src/sperax/`, and the deployment and mev EVM modules) was deleted; it is in git history.
 
 ## Adding or changing a tool
 
