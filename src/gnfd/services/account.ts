@@ -7,7 +7,6 @@
 import type { Hex } from "viem"
 import { privateKeyToAccount } from "viem/accounts"
 
-import Logger from "@/utils/logger.js"
 import { getClient } from "./client.js"
 
 export const getAddressFromPrivateKey = (privateKey: Hex) => {

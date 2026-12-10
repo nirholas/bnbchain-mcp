@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Address, Hex } from "viem"
+import type { Address } from "viem"
 import { formatUnits } from "viem"
 import { z } from "zod"
 

@@ -165,9 +165,9 @@ export function registerEventsTools(server: McpServer) {
             return {
               blockNumber: log.blockNumber?.toString(),
               transactionHash: log.transactionHash,
-              from: (decoded.args as any).from,
-              to: (decoded.args as any).to,
-              value: (decoded.args as any).value.toString()
+              from: decoded.args.from,
+              to: decoded.args.to,
+              value: decoded.args.value.toString()
             }
           } catch {
             return {
@@ -237,9 +237,9 @@ export function registerEventsTools(server: McpServer) {
               blockNumber: log.blockNumber?.toString(),
               transactionHash: log.transactionHash,
               tokenAddress: log.address,
-              owner: (decoded.args as any).owner,
-              spender: (decoded.args as any).spender,
-              value: (decoded.args as any).value.toString()
+              owner: decoded.args.owner,
+              spender: decoded.args.spender,
+              value: decoded.args.value.toString()
             }
           } catch {
             return {

@@ -9,6 +9,7 @@ import { Long } from "@bnb-chain/greenfield-js-sdk"
 import { Hex, parseEther } from "viem"
 
 import { selectSp } from "@/gnfd/services/sp.js"
+import { errorMessage } from "@/utils/helper.js"
 import { ApiResponse, response } from "../util.js"
 import { getAccount } from "./account.js"
 import { getClient } from "./client.js"
@@ -49,8 +50,8 @@ export const createPaymentAccount = async (
     )
 
     return tx
-  } catch (error: any) {
-    return response.fail(`Failed to create payment account: ${error.message}`)
+  } catch (error) {
+    return response.fail(`Failed to create payment account: ${errorMessage(error)}`)
   }
 }
 
@@ -91,8 +92,8 @@ export const depositToPaymentAccount = async (
     )
 
     return tx
-  } catch (error: any) {
-    return response.fail(`Failed to deposit funds: ${error.message}`)
+  } catch (error) {
+    return response.fail(`Failed to deposit funds: ${errorMessage(error)}`)
   }
 }
 
@@ -133,8 +134,8 @@ export const withdrawFromPaymentAccount = async (
     )
 
     return tx
-  } catch (error: any) {
-    return response.fail(`Failed to withdraw funds: ${error.message}`)
+  } catch (error) {
+    return response.fail(`Failed to withdraw funds: ${errorMessage(error)}`)
   }
 }
 
@@ -172,8 +173,8 @@ export const disableRefundForPaymentAccount = async (
     )
 
     return tx
-  } catch (error: any) {
-    return response.fail(`Failed to disable refund: ${error.message}`)
+  } catch (error) {
+    return response.fail(`Failed to disable refund: ${errorMessage(error)}`)
   }
 }
 
@@ -212,8 +213,8 @@ export const getPaymentAccountInfo = async (
       frozenNetflowRate: streamRecord.frozenNetflowRate
     }
     return response.success(formattedStreamRecord)
-  } catch (error: any) {
-    return response.fail(`Failed to get payment account info: ${error.message}`)
+  } catch (error) {
+    return response.fail(`Failed to get payment account info: ${errorMessage(error)}`)
   }
 }
 
@@ -292,6 +293,11 @@ const _estimateStoreNetflowRate = (
   return netflowRate / 10 ** 18
 }
 
+// The storage provider returns StorageSize on each listed bucket, but the
+// SDK's bucket type does not declare it.
+const storageSizeOf = (bucket: object) =>
+  Number((bucket as { StorageSize?: string | number }).StorageSize)
+
 /**
  * Get the related buckets for a payment account
  */
@@ -331,19 +337,18 @@ export const getPaymentAccountRelatedBuckets = async (
           Number(streamRecord.settleTimestamp) * 1000
         ).toISOString(),
         netflowRateInSeconds: _estimateStoreNetflowRate(
-          // @ts-ignore
-          bucket.StorageSize,
+          storageSizeOf(bucket),
           storeFeeConfig
         ),
         netflowRateInDays:
-          // @ts-ignore
-          _estimateStoreNetflowRate(bucket.StorageSize, storeFeeConfig) * 86400
+          _estimateStoreNetflowRate(storageSizeOf(bucket), storeFeeConfig) *
+          86400
       }))
 
     return response.success(relatedBuckets)
-  } catch (error: any) {
+  } catch (error) {
     return response.fail(
-      `Failed to get payment account related buckets: ${error.message}`
+      `Failed to get payment account related buckets: ${errorMessage(error)}`
     )
   }
 }

@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Address, Hash } from "viem"
+import type { Hash } from "viem"
 import { z } from "zod"
 
 import * as services from "@/evm/services/index.js"

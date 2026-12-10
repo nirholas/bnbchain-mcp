@@ -1,10 +1,13 @@
 import {
+  type Abi,
+  type Address,
   type GetLogsParameters,
   type Hash,
   type Hex,
   type Log,
   type ReadContractParameters
 } from "viem"
+import { privateKeyToAccount } from "viem/accounts"
 
 import { getPublicClient, getWalletClient } from "./clients.js"
 import { resolveAddress } from "./ens.js"
@@ -25,11 +28,20 @@ export async function readContract(
  */
 export async function writeContract(
   privateKey: Hex,
-  params: Record<string, any>,
+  params: {
+    address: Address
+    abi: Abi
+    functionName: string
+    args?: readonly unknown[]
+  },
   network = "ethereum"
 ): Promise<Hash> {
   const client = getWalletClient(privateKey, network)
-  return await client.writeContract(params as any)
+  return await client.writeContract({
+    ...params,
+    account: privateKeyToAccount(privateKey),
+    chain: client.chain
+  })
 }
 
 /**

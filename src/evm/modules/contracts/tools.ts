@@ -110,7 +110,7 @@ export function registerContractTools(server: McpServer) {
         // Parse ABI if it's a string
         const parsedAbi = typeof abi === "string" ? JSON.parse(abi) : abi
 
-        const contractParams: Record<string, any> = {
+        const contractParams = {
           address: contractAddress as Address,
           abi: parsedAbi,
           functionName,

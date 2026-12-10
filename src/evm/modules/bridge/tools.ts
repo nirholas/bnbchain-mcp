@@ -3,7 +3,7 @@ import type { Address, Hex } from "viem"
 import { privateKeyToAccount } from "viem/accounts"
 import { z } from "zod"
 
-import { getPublicClient, getWalletClient } from "@/evm/services/clients.js"
+import { getPublicClient } from "@/evm/services/clients.js"
 import { mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam, privateKeyParam } from "../common/types.js"
 
@@ -70,41 +70,6 @@ const CHAIN_NAMES: Record<number, string> = {
   43114: "avalanche",
   250: "fantom"
 }
-
-// Standard bridge interface ABI (simplified)
-const BRIDGE_ABI = [
-  {
-    name: "swap",
-    type: "function",
-    inputs: [
-      { name: "_dstChainId", type: "uint16" },
-      { name: "_srcPoolId", type: "uint256" },
-      { name: "_dstPoolId", type: "uint256" },
-      { name: "_refundAddress", type: "address" },
-      { name: "_amountLD", type: "uint256" },
-      { name: "_minAmountLD", type: "uint256" },
-      { name: "_lzTxParams", type: "tuple" },
-      { name: "_to", type: "bytes" },
-      { name: "_payload", type: "bytes" }
-    ],
-    outputs: []
-  },
-  {
-    name: "quoteLayerZeroFee",
-    type: "function",
-    inputs: [
-      { name: "_dstChainId", type: "uint16" },
-      { name: "_functionType", type: "uint8" },
-      { name: "_toAddress", type: "bytes" },
-      { name: "_transferAndCallPayload", type: "bytes" },
-      { name: "_lzTxParams", type: "tuple" }
-    ],
-    outputs: [
-      { name: "nativeFee", type: "uint256" },
-      { name: "zroFee", type: "uint256" }
-    ]
-  }
-] as const
 
 export function registerBridgeTools(server: McpServer) {
   // Get bridge quote
@@ -190,7 +155,6 @@ export function registerBridgeTools(server: McpServer) {
     async ({ token, amount, sourceChain, destChain, bridge, privateKey, recipient }) => {
       try {
         const account = privateKeyToAccount(privateKey as Hex)
-        const walletClient = getWalletClient(privateKey as Hex, sourceChain)
         const publicClient = getPublicClient(sourceChain)
         
         const bridgeConfig = BRIDGE_CONFIGS[bridge.toLowerCase()]

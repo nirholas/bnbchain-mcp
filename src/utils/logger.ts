@@ -26,7 +26,7 @@ class Logger {
   private static formatMessage(
     level: LogLevelStrings,
     message: string,
-    meta?: any
+    meta?: unknown
   ): string {
     const timestamp = new Date().toISOString()
     const metaStr = meta
@@ -48,26 +48,26 @@ class Logger {
     level: LogLevel,
     name: LogLevelStrings,
     message: string,
-    meta?: any
+    meta?: unknown
   ) {
     if (this.shouldLog(level)) {
       process.stderr.write(this.formatMessage(name, message, meta) + "\n")
     }
   }
 
-  static debug(message: string, meta?: any) {
+  static debug(message: string, meta?: unknown) {
     this.write(LogLevel.DEBUG, "DEBUG", message, meta)
   }
 
-  static info(message: string, meta?: any) {
+  static info(message: string, meta?: unknown) {
     this.write(LogLevel.INFO, "INFO", message, meta)
   }
 
-  static warn(message: string, meta?: any) {
+  static warn(message: string, meta?: unknown) {
     this.write(LogLevel.WARN, "WARN", message, meta)
   }
 
-  static error(message: string, meta?: any) {
+  static error(message: string, meta?: unknown) {
     this.write(LogLevel.ERROR, "ERROR", message, meta)
   }
 

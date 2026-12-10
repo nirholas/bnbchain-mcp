@@ -7,13 +7,6 @@ import { getPublicClient, getWalletClient } from "@/evm/services/clients.js"
 import { mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam, privateKeyParam } from "../common/types.js"
 
-// DEX Aggregator APIs
-const AGGREGATOR_APIS = {
-  "1inch": "https://api.1inch.dev/swap/v6.0",
-  "0x": "https://api.0x.org/swap/v1",
-  paraswap: "https://apiv5.paraswap.io"
-}
-
 // Popular DEX Router addresses by chain
 const DEX_ROUTERS: Record<string, Record<string, Address>> = {
   bsc: {
@@ -328,8 +321,6 @@ export function registerSwapTools(server: McpServer) {
     },
     async ({ tokenA, tokenB, network, dex }) => {
       try {
-        const client = getPublicClient(network)
-        
         // This would typically query the pair contract
         // Simplified implementation
         return mcpToolRes.success({

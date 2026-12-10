@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { Address, Hex } from "viem"
-import { formatUnits, parseUnits } from "viem"
+import { formatUnits } from "viem"
 import { privateKeyToAccount } from "viem/accounts"
 import { z } from "zod"
 
@@ -133,7 +133,9 @@ export function registerStakingTools(server: McpServer) {
             functionName: "balanceOf",
             args: [userAddress as Address]
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         // Get pending rewards
         let pendingRewards = 0n
@@ -144,7 +146,9 @@ export function registerStakingTools(server: McpServer) {
             functionName: "earned",
             args: [userAddress as Address]
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         // Get total staked
         let totalStaked = 0n
@@ -154,7 +158,9 @@ export function registerStakingTools(server: McpServer) {
             abi: STAKING_ABI,
             functionName: "totalSupply"
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         // Get staking token
         let stakingToken = null
@@ -164,7 +170,9 @@ export function registerStakingTools(server: McpServer) {
             abi: STAKING_ABI,
             functionName: "stakingToken"
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         // Get rewards token
         let rewardsToken = null
@@ -174,7 +182,9 @@ export function registerStakingTools(server: McpServer) {
             abi: STAKING_ABI,
             functionName: "rewardsToken"
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         const shareOfPool = totalStaked > 0n 
           ? (Number(stakedBalance) / Number(totalStaked) * 100).toFixed(4)
@@ -344,7 +354,9 @@ export function registerStakingTools(server: McpServer) {
             functionName: "earned",
             args: [account.address]
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         if (pendingRewards === 0n) {
           return mcpToolRes.success({
@@ -413,7 +425,9 @@ export function registerStakingTools(server: McpServer) {
             abi: STAKING_ABI,
             functionName: "rewardRate"
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         // Get total staked
         let totalStaked = 0n
@@ -423,7 +437,9 @@ export function registerStakingTools(server: McpServer) {
             abi: STAKING_ABI,
             functionName: "totalSupply"
           })
-        } catch {}
+        } catch {
+          // staking contracts differ in which getters they expose; the default stays
+        }
 
         // Calculate APR (simplified - assumes 1:1 token value)
         // APR = (rewardRate * secondsPerYear / totalStaked) * 100

@@ -1,6 +1,7 @@
 import { type Address } from "viem"
 import { normalize } from "viem/ens"
 
+import { errorMessage } from "@/utils/helper.js"
 import { getPublicClient } from "./clients.js"
 
 /**
@@ -39,9 +40,9 @@ export async function resolveAddress(
       }
 
       return address
-    } catch (error: any) {
+    } catch (error) {
       throw new Error(
-        `Failed to resolve ENS name ${addressOrEns}: ${error.message}`
+        `Failed to resolve ENS name ${addressOrEns}: ${errorMessage(error)}`
       )
     }
   }

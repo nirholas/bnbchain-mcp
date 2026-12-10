@@ -137,13 +137,6 @@ const PROPOSAL_STATES = [
   "Executed"
 ]
 
-// Vote types
-const VOTE_TYPES = {
-  Against: 0,
-  For: 1,
-  Abstain: 2
-}
-
 export function registerGovernanceTools(server: McpServer) {
   // Get proposal details
   server.tool(

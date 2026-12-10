@@ -331,7 +331,9 @@ export function registerMulticallTools(server: McpServer) {
                 data: nameResult.returnData
               }) as string
             }
-          } catch {}
+          } catch {
+            // return data that does not decode keeps the default
+          }
           
           try {
             if (symbolResult.success && symbolResult.returnData !== "0x") {
@@ -341,7 +343,9 @@ export function registerMulticallTools(server: McpServer) {
                 data: symbolResult.returnData
               }) as string
             }
-          } catch {}
+          } catch {
+            // return data that does not decode keeps the default
+          }
           
           try {
             if (decimalsResult.success && decimalsResult.returnData !== "0x") {
@@ -351,7 +355,9 @@ export function registerMulticallTools(server: McpServer) {
                 data: decimalsResult.returnData
               }))
             }
-          } catch {}
+          } catch {
+            // return data that does not decode keeps the default
+          }
 
           return { address: token, name, symbol, decimals }
         })

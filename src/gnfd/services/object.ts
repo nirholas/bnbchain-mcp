@@ -6,7 +6,6 @@
  */
 import {
   existsSync,
-  fstatSync,
   readFileSync,
   statSync,
   writeFileSync
@@ -246,7 +245,7 @@ export const getObjectInfo = async (
     const client = getClient(network)
     const res = await client.object.headObject(bucketName, objectName)
 
-    return response.success(res.objectInfo as {} as ObjectInfo)
+    return response.success(res.objectInfo as ObjectInfo)
   } catch (error) {
     Logger.error(`Get object info operation failed: ${error}`)
     return response.fail(`Get object info operation failed: ${error}`)

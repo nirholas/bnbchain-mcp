@@ -4,7 +4,6 @@
  * @github github.com/nirholas
  * @license Apache-2.0
  */
-import type { Hex } from "viem"
 import { z } from "zod"
 
 // Get default private key from environment variables, use sample key if not set

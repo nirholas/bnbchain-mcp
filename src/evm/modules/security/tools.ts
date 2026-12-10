@@ -4,18 +4,8 @@ import { decodeFunctionData, parseAbi } from "viem"
 import { z } from "zod"
 
 import { getPublicClient } from "@/evm/services/clients.js"
-import { mcpToolRes } from "@/utils/helper.js"
+import { errorMessage, mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam } from "../common/types.js"
-
-// Known scam patterns in contract bytecode
-const SCAM_PATTERNS = [
-  { pattern: "99% tax", risk: "high", description: "Honeypot with extreme sell tax" },
-  { pattern: "hidden owner", risk: "high", description: "Owner functions accessible by deployer" },
-  { pattern: "pause trading", risk: "medium", description: "Owner can pause all transfers" },
-  { pattern: "blacklist", risk: "medium", description: "Owner can blacklist addresses" },
-  { pattern: "mint unlimited", risk: "high", description: "Unlimited minting capability" },
-  { pattern: "proxy unverified", risk: "medium", description: "Unverified proxy implementation" }
-]
 
 // Common approval spenders to check
 const COMMON_SPENDERS: Record<number, Record<string, Address>> = {
@@ -325,12 +315,9 @@ export function registerSecurityTools(server: McpServer) {
           warnings: [],
           safe: true
         })
-      } catch (error: any) {
+      } catch (error) {
         // Parse revert reason
-        let revertReason = "Unknown error"
-        if (error.message) {
-          revertReason = error.message
-        }
+        const revertReason = errorMessage(error)
 
         return mcpToolRes.success({
           network,

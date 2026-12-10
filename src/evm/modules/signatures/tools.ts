@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Hex } from "viem"
+import type { Hex, TypedDataDomain } from "viem"
 import { 
   hashMessage, 
   hashTypedData, 
@@ -105,17 +105,17 @@ export function registerSignaturesTools(server: McpServer) {
         const account = privateKeyToAccount(privateKey as Hex)
         
         const signature = await account.signTypedData({
-          domain: domain as any,
-          types: types as any,
+          domain: domain as TypedDataDomain,
+          types,
           primaryType,
-          message: message as any
+          message: message as Record<string, unknown>
         })
 
         const hash = hashTypedData({
-          domain: domain as any,
-          types: types as any,
+          domain: domain as TypedDataDomain,
+          types,
           primaryType,
-          message: message as any
+          message: message as Record<string, unknown>
         })
 
         return mcpToolRes.success({
@@ -151,19 +151,19 @@ export function registerSignaturesTools(server: McpServer) {
     async ({ domain, types, primaryType, message, signature, address }) => {
       try {
         const isValid = await verifyTypedData({
-          domain: domain as any,
-          types: types as any,
+          domain: domain as TypedDataDomain,
+          types,
           primaryType,
-          message: message as any,
+          message: message as Record<string, unknown>,
           signature: signature as Hex,
           address: address as `0x${string}`
         })
 
         const recoveredAddress = await recoverTypedDataAddress({
-          domain: domain as any,
-          types: types as any,
+          domain: domain as TypedDataDomain,
+          types,
           primaryType,
-          message: message as any,
+          message: message as Record<string, unknown>,
           signature: signature as Hex
         })
 

@@ -1,4 +1,4 @@
-import { formatUnits, getContract, parseUnits, type Address } from "viem"
+import { formatUnits, getContract, type Address } from "viem"
 
 import Logger from "@/utils/logger.js"
 import { ERC20_ABI, ERC20_BYTECODE } from "./abi/erc20.js"

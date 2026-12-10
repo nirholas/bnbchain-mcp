@@ -135,7 +135,7 @@ export function registerPriceFeedsTools(server: McpServer) {
           })
         ])
 
-        const [roundId, answer, startedAt, updatedAt, answeredInRound] = roundData
+        const [roundId, answer, , updatedAt] = roundData
         const price = Number(answer) / Math.pow(10, Number(decimals))
         const updateTime = new Date(Number(updatedAt) * 1000)
 

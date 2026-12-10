@@ -86,8 +86,8 @@ describe("BNB Vendor Module", () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    mockPublicClient = createPublicClient({ transport: vi.fn()() } as any)
-    mockWalletClient = createWalletClient({ transport: vi.fn()() } as any)
+    mockPublicClient = createPublicClient({ transport: vi.fn()() } as unknown as Parameters<typeof createPublicClient>[0])
+    mockWalletClient = createWalletClient({ transport: vi.fn()() } as unknown as Parameters<typeof createWalletClient>[0])
     mockFetch.mockReset()
   })
 

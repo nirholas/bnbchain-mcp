@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Address, Hex } from "viem"
+import type { Address } from "viem"
 import { formatUnits } from "viem"
 import { z } from "zod"
 
@@ -220,7 +220,9 @@ export function registerPortfolioTools(server: McpServer) {
                   args: [address as Address]
                 })
                 if (balance > 0n) tokenCount++
-              } catch {}
+              } catch {
+                // a token that does not answer balanceOf is not counted
+              }
             }
 
             portfolio.push({

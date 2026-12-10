@@ -1,11 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Address, Hex } from "viem"
-import { namehash, labelhash, normalize } from "viem/ens"
+import type { Address } from "viem"
+import { namehash, normalize } from "viem/ens"
 import { z } from "zod"
 
 import { getPublicClient } from "@/evm/services/clients.js"
 import { mcpToolRes } from "@/utils/helper.js"
-import { defaultNetworkParam } from "../common/types.js"
 
 // ENS Registry and Resolver ABIs
 const ENS_REGISTRY_ABI = [
@@ -32,43 +31,11 @@ const ENS_REGISTRY_ABI = [
   }
 ] as const
 
-const ENS_RESOLVER_ABI = [
-  {
-    name: "addr",
-    type: "function",
-    stateMutability: "view",
-    inputs: [{ name: "node", type: "bytes32" }],
-    outputs: [{ name: "", type: "address" }]
-  },
-  {
-    name: "text",
-    type: "function",
-    stateMutability: "view",
-    inputs: [
-      { name: "node", type: "bytes32" },
-      { name: "key", type: "string" }
-    ],
-    outputs: [{ name: "", type: "string" }]
-  },
-  {
-    name: "contenthash",
-    type: "function",
-    stateMutability: "view",
-    inputs: [{ name: "node", type: "bytes32" }],
-    outputs: [{ name: "", type: "bytes" }]
-  }
-] as const
-
 // ENS contract addresses
 const ENS_CONTRACTS: Record<number, { registry: Address }> = {
   1: { registry: "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e" },
   5: { registry: "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e" }, // Goerli
   11155111: { registry: "0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e" } // Sepolia
-}
-
-// Space ID for BNB Chain
-const SPACE_ID_CONTRACTS: Record<number, { registry: Address }> = {
-  56: { registry: "0x08CEd32a7f3eeC915Ba84415e9C07a7286977956" }
 }
 
 export function registerDomainsTools(server: McpServer) {

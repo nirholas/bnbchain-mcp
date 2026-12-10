@@ -27,7 +27,7 @@ export const getBucketInfo = async (
   try {
     const client = getClient(network)
     const res = await client.bucket.headBucket(bucketName)
-    return response.success(res.bucketInfo as {} as BucketInfo)
+    return response.success(res.bucketInfo as BucketInfo)
   } catch (error) {
     Logger.error(`Get bucket info operation failed: ${error}`)
     return response.fail(`Get bucket info operation failed: ${error}`)
@@ -68,7 +68,7 @@ export const getBucketFullInfo = async (
     )
 
     if (quotaRes.code === 0) {
-      const bucketInfo = bucketInfoRes.data as {} as BucketInfo
+      const bucketInfo = bucketInfoRes.data as BucketInfo
       const quota = quotaRes.body as IQuotaProps
       const remainQuotaValue =
         BigInt(quota.freeQuota) +
