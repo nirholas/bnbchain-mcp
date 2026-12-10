@@ -996,14 +996,14 @@ Check if an address can vote on a proposal.
 
 ### `calculate_proposal_id`
 
-Calculate proposal ID from proposal parameters.
+Compute a proposal ID the way OpenZeppelin Governor's hashProposal does: keccak256(abi.encode(targets, values, calldatas, descriptionHash)) as a uint256. Governor Bravo style governors number proposals sequentially and do not use this formula.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `targets` | string[] | yes | Target contract addresses |
-| `values` | string[] | yes | ETH values for each call |
-| `calldatas` | string[] | yes | Encoded call data for each target |
-| `descriptionHash` | string | yes | Keccak256 hash of description |
+| `values` | string[] | yes | Native token value in wei for each call |
+| `calldatas` | string[] | yes | Encoded call data (hex) for each target |
+| `descriptionHash` | string | yes | Keccak256 hash of the proposal description (32-byte hex) |
 
 ## BNB Greenfield storage
 

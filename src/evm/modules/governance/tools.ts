@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { Address, Hex } from "viem"
-import { formatUnits, keccak256, toHex } from "viem"
+import { encodeAbiParameters, formatUnits, keccak256, parseAbiParameters } from "viem"
 import { privateKeyToAccount } from "viem/accounts"
 import { z } from "zod"
 
@@ -454,36 +454,34 @@ export function registerGovernanceTools(server: McpServer) {
   // Calculate proposal ID
   server.tool(
     "calculate_proposal_id",
-    "Calculate proposal ID from proposal parameters",
+    "Compute a proposal ID the way OpenZeppelin Governor's hashProposal does: keccak256(abi.encode(targets, values, calldatas, descriptionHash)) as a uint256. Governor Bravo style governors number proposals sequentially and do not use this formula.",
     {
       targets: z.array(z.string()).describe("Target contract addresses"),
-      values: z.array(z.string()).describe("ETH values for each call"),
-      calldatas: z.array(z.string()).describe("Encoded call data for each target"),
-      descriptionHash: z.string().describe("Keccak256 hash of description")
+      values: z.array(z.string()).describe("Native token value in wei for each call"),
+      calldatas: z.array(z.string()).describe("Encoded call data (hex) for each target"),
+      descriptionHash: z.string().describe("Keccak256 hash of the proposal description (32-byte hex)")
     },
     async ({ targets, values, calldatas, descriptionHash }) => {
       try {
-        // This matches OpenZeppelin Governor's hashProposal
-        const encoded = new TextEncoder().encode(
-          JSON.stringify({
-            targets,
-            values,
-            calldatas,
-            descriptionHash
-          })
+        if (targets.length !== values.length || targets.length !== calldatas.length) {
+          return mcpToolRes.error(new Error("targets, values and calldatas must have the same length"), "calculating proposal ID")
+        }
+        const hash = keccak256(
+          encodeAbiParameters(
+            parseAbiParameters("address[] targets, uint256[] values, bytes[] calldatas, bytes32 descriptionHash"),
+            [targets as Address[], values.map((v) => BigInt(v)), calldatas as Hex[], descriptionHash as Hex]
+          )
         )
-        
-        const proposalId = keccak256(toHex(encoded))
 
         return mcpToolRes.success({
-          proposalId,
+          proposalId: BigInt(hash).toString(),
+          proposalIdHex: hash,
           parameters: {
             targets,
             values,
             calldatas,
             descriptionHash
-          },
-          note: "This is a simplified calculation. Actual ID depends on Governor implementation."
+          }
         })
       } catch (error) {
         return mcpToolRes.error(error, "calculating proposal ID")

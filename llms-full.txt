@@ -169,7 +169,7 @@ Every EVM tool takes `network` (default `bsc`). Signing tools take `privateKey`,
 - `get_voting_power`: Get voting power for an address at a specific block. Parameters: `network`, `governorAddress`, `address`, `blockNumber`.
 - `get_governance_params`: Get governance parameters like voting delay, period, and thresholds. Parameters: `network`, `governorAddress`.
 - `check_vote_eligibility`: Check if an address can vote on a proposal. Parameters: `network`, `governorAddress`, `proposalId`, `address`.
-- `calculate_proposal_id`: Calculate proposal ID from proposal parameters. Parameters: `targets`, `values`, `calldatas`, `descriptionHash`.
+- `calculate_proposal_id`: Compute a proposal ID the way OpenZeppelin Governor's hashProposal does: keccak256(abi.encode(targets, values, calldatas, descriptionHash)) as a uint256. Governor Bravo style governors number proposals sequentially and do not use this formula. Parameters: `targets`, `values`, `calldatas`, `descriptionHash`.
 
 ### BNB Greenfield storage (18)
 
