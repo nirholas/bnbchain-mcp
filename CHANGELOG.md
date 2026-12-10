@@ -30,7 +30,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `npm run dev` runs `tsup --watch` and restarts the server, because `ts-node` could not resolve the `@/` alias or the `.js` import suffixes.
 - Governance, staking and swap ABIs declare `stateMutability`, so contract reads are typed; the security audit prompt now names `check_contract_bytecode`.
 - README rewritten to match the server: removed the invented roadmap, demo output, data-source table and networks the code does not support.
-- Documentation site rebuilt around the real server (118 tools, 34 prompts). The tools and prompts references and `llms-full.txt` are generated from the running server by `scripts/generate-docs.mjs`.
+- Documentation site rebuilt around the real server (112 tools, 32 prompts). The tools and prompts references and `llms-full.txt` are generated from the running server by `scripts/generate-docs.mjs`.
+- `@bnb-chain/greenfield-cosmos-types` is now a declared dependency (0.4.0-alpha.32, the version already in the lockfile); the Greenfield payment code imports it at runtime but it was only present through the SDK.
+- `src/bnb.test.ts` replaced by `test/chains.test.ts` and `test/transfers.test.ts`. The old file never imported any code from this repository; every case asserted that a mocked viem or fetch returned what it was told to. The new tests run the real network tables, balance reads and BNB and BEP20 transfers against a JSON-RPC transport at the boundary, and check the signed transaction bytes (recipient, amount, token decimals) without broadcasting anything.
 - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` and `llms.txt` now list the commands that work and the real tool count.
 - The site publishes `robots.txt`, `llms.txt`, `llms-full.txt` and `/.well-known/security.txt`, and every page has Open Graph, Twitter card and JSON-LD metadata.
 - `CITATION.cff`, `SECURITY.md` and the Claude Code plugin manifest corrected (version 1.0.5, accurate description).
