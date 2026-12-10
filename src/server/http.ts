@@ -13,6 +13,7 @@ import express from "express"
 import type { Request, Response } from "express"
 
 import Logger from "@/utils/logger"
+import { PACKAGE_VERSION } from "@/utils/version"
 import { startServer } from "./base"
 
 /**
@@ -56,7 +57,7 @@ export const startHTTPServer = async () => {
       res.json({
         status: "healthy",
         name: "BNB Chain MCP",
-        version: "1.0.0",
+        version: PACKAGE_VERSION,
         sessions: sessions.size,
         timestamp: new Date().toISOString()
       })
@@ -66,8 +67,8 @@ export const startHTTPServer = async () => {
     app.get("/", (_req: Request, res: Response) => {
       res.json({
         name: "BNB Chain MCP",
-        version: "1.0.0",
-        description: "Universal MCP server for all EVM-compatible networks",
+        version: PACKAGE_VERSION,
+        description: "MCP server for BNB Chain, opBNB and EVM networks, plus BNB Greenfield storage",
         protocol: "mcp",
         transport: "streamable-http",
         endpoints: {
@@ -76,8 +77,8 @@ export const startHTTPServer = async () => {
           sse: "/sse"
         },
         capabilities: [
-          "crypto-news",
           "evm-blockchain",
+          "greenfield-storage",
           "defi-operations",
           "token-analysis",
           "wallet-management"

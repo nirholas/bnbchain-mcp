@@ -9,6 +9,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { registerEVM } from "@/evm/index.js"
 import { registerGnfd } from "@/gnfd/index.js"
 import Logger from "@/utils/logger.js"
+import { PACKAGE_VERSION } from "@/utils/version.js"
 
 // Create and start the MCP server
 export const startServer = () => {
@@ -16,7 +17,7 @@ export const startServer = () => {
     // Create a new MCP server instance
     const server = new McpServer({
       name: "BNB Chain MCP Server",
-      version: "1.0.0"
+      version: PACKAGE_VERSION
     })
 
     // Register all resources, tools, and prompts
