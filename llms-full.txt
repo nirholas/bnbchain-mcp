@@ -103,10 +103,10 @@ Every EVM tool takes `network` (default `bsc`). Signing tools take `privateKey`,
 ### Security (6)
 
 - `analyze_token_security`: Analyze a token contract for security risks and red flags. Parameters: `network`, `tokenAddress`.
-- `check_approval_risks`: Check token approvals for a wallet and identify risky unlimited approvals. Parameters: `network`, `walletAddress`, `tokenAddresses`.
+- `check_approval_risks`: Check a wallet's allowances for the given tokens against the well-known DEX spenders configured for the network (see commonSpenders) and flag unlimited approvals. Other spenders are not checked. tokenAddresses is required. Parameters: `network`, `walletAddress`, `tokenAddresses`.
 - `check_contract_bytecode`: Check whether an address holds contract bytecode and detect common proxy patterns. Parameters: `network`, `contractAddress`.
 - `simulate_transaction`: Simulate a transaction to check for potential issues before execution. Parameters: `network`, `from`, `to`, `value`, `data`.
-- `check_address_type`: Determine if an address is a contract, EOA, or known entity. Parameters: `network`, `address`.
+- `check_address_type`: Determine whether an address is a contract or an externally owned account, with its native balance, transaction count and code size in bytes. Parameters: `network`, `address`.
 - `decode_transaction_data`: Decode transaction input data to understand what it does. Parameters: `data`, `abi`.
 
 ### Staking (6)

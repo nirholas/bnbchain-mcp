@@ -1,6 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { Address, Hex } from "viem"
-import { decodeFunctionData, parseAbi } from "viem"
+import { decodeFunctionData, getAddress, parseAbi } from "viem"
 import { z } from "zod"
 
 import { getPublicClient } from "@/evm/services/clients.js"
@@ -23,6 +23,9 @@ const COMMON_SPENDERS: Record<number, Record<string, Address>> = {
     "Camelot": "0xc873fEcbd354f5A56E00E710B90EF4201db2448d"
   }
 }
+
+// keccak256("eip1967.proxy.implementation") - 1
+const ERC1967_IMPLEMENTATION_SLOT: Hex = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
 
 // ERC20 ABI for security checks
 const ERC20_SECURITY_ABI = parseAbi([
@@ -147,7 +150,7 @@ export function registerSecurityTools(server: McpServer) {
   // Check approval risks
   server.tool(
     "check_approval_risks",
-    "Check token approvals for a wallet and identify risky unlimited approvals",
+    "Check a wallet's allowances for the given tokens against the well-known DEX spenders configured for the network (see commonSpenders) and flag unlimited approvals. Other spenders are not checked. tokenAddresses is required.",
     {
       network: defaultNetworkParam,
       walletAddress: z.string().describe("Wallet address to check"),
@@ -166,6 +169,7 @@ export function registerSecurityTools(server: McpServer) {
           allowance: string
           risk: string
         }> = []
+        const unreadable: Array<{ token: string; spender: string; reason: string }> = []
 
         // If no specific tokens, we can't check (would need indexer)
         if (!tokenAddresses || tokenAddresses.length === 0) {
@@ -198,8 +202,8 @@ export function registerSecurityTools(server: McpServer) {
                   risk: isUnlimited ? "unlimited" : "limited"
                 })
               }
-            } catch {
-              // Skip if allowance check fails
+            } catch (error) {
+              unreadable.push({ token, spender: spenderAddr, reason: errorMessage(error).split("\n")[0] })
             }
           }
         }
@@ -213,8 +217,11 @@ export function registerSecurityTools(server: McpServer) {
           unlimitedApprovals: unlimitedCount,
           riskLevel: unlimitedCount > 5 ? "high" : unlimitedCount > 0 ? "medium" : "low",
           approvals: riskyApprovals,
+          unreadable,
           recommendation: unlimitedCount > 0 
             ? "Consider revoking unlimited approvals for tokens you no longer use"
+            : unreadable.length > 0
+            ? `${unreadable.length} allowance checks could not be read (see unreadable), so this result is incomplete`
             : "No concerning approvals found"
         })
       } catch (error) {
@@ -249,21 +256,36 @@ export function registerSecurityTools(server: McpServer) {
           })
         }
 
-        // Check for proxy patterns
-        const isProxy = code.includes("363d3d373d3d3d363d") || // EIP-1167 minimal proxy
-                       code.includes("5860208158601c335a63") // UUPS proxy pattern
+        // Proxy detection: an EIP-1167 clone embeds its target in the bytecode;
+        // an ERC-1967 proxy keeps its implementation in a fixed storage slot.
+        let proxyType: string | null = null
+        let implementation: string | null = null
+        const clone = /^0x363d3d373d3d3d363d73([0-9a-f]{40})5af43d82803e903d91602b57fd5bf3/i.exec(code)
+        if (clone) {
+          proxyType = "EIP-1167 minimal proxy"
+          implementation = `0x${clone[1].toLowerCase()}`
+        } else {
+          const slot = await publicClient.getStorageAt({ address: contractAddress as Address, slot: ERC1967_IMPLEMENTATION_SLOT })
+          if (slot && BigInt(slot) !== 0n) {
+            proxyType = "ERC-1967 proxy"
+            implementation = getAddress(`0x${slot.slice(-40)}`)
+          }
+        }
+        const explorer = publicClient.chain?.blockExplorers?.default.url
 
         return mcpToolRes.success({
           network,
           contractAddress,
           hasCode: true,
           isContract: true,
-          codeSize: code.length,
-          isProxy,
-          note: isProxy 
-            ? "This appears to be a proxy contract - verify the implementation"
+          codeSize: (code.length - 2) / 2,
+          isProxy: proxyType !== null,
+          proxyType,
+          implementation,
+          note: proxyType
+            ? "This is a proxy contract: review the implementation, not just the proxy"
             : "Contract has bytecode - verify on block explorer for source code",
-          explorerUrl: `https://etherscan.io/address/${contractAddress}#code`
+          explorerUrl: explorer ? `${explorer}/address/${contractAddress}#code` : null
         })
       } catch (error) {
         return mcpToolRes.error(error, "verifying contract")
@@ -334,7 +356,7 @@ export function registerSecurityTools(server: McpServer) {
   // Check address type
   server.tool(
     "check_address_type",
-    "Determine if an address is a contract, EOA, or known entity",
+    "Determine whether an address is a contract or an externally owned account, with its native balance, transaction count and code size in bytes",
     {
       network: defaultNetworkParam,
       address: z.string().describe("Address to check")
@@ -355,7 +377,7 @@ export function registerSecurityTools(server: McpServer) {
           type: isContract ? "contract" : "eoa",
           balance: balance.toString(),
           nonce,
-          codeSize: isContract ? code.length : 0
+          codeSize: isContract ? (code.length - 2) / 2 : 0
         })
       } catch (error) {
         return mcpToolRes.error(error, "checking address type")

@@ -544,7 +544,7 @@ Analyze a token contract for security risks and red flags.
 
 ### `check_approval_risks`
 
-Check token approvals for a wallet and identify risky unlimited approvals.
+Check a wallet's allowances for the given tokens against the well-known DEX spenders configured for the network (see commonSpenders) and flag unlimited approvals. Other spenders are not checked. tokenAddresses is required.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -575,7 +575,7 @@ Simulate a transaction to check for potential issues before execution.
 
 ### `check_address_type`
 
-Determine if an address is a contract, EOA, or known entity.
+Determine whether an address is a contract or an externally owned account, with its native balance, transaction count and code size in bytes.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

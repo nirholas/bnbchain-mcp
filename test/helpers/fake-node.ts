@@ -12,6 +12,7 @@ import {
   decodeFunctionData,
   encodeFunctionResult,
   type Abi,
+  type Chain,
   type Address,
   type Hex,
   type PublicClient
@@ -27,6 +28,8 @@ export type FakeContract = {
 
 export type FakeNodeOptions = {
   chainId?: number
+  /** Chain config for the client, for tools that read chain.blockExplorers. */
+  chain?: Chain
   contracts: Record<string, FakeContract>
   /** Extra JSON-RPC methods, for example eth_getTransactionReceipt. */
   methods?: Record<string, (params: unknown) => unknown>
@@ -42,10 +45,11 @@ class RpcRevert extends Error {
   }
 }
 
-export function fakeNode({ chainId = 56, contracts, methods = {} }: FakeNodeOptions): FakeNode {
+export function fakeNode({ chainId = 56, chain, contracts, methods = {} }: FakeNodeOptions): FakeNode {
   const byAddress = new Map(Object.entries(contracts).map(([address, c]) => [address.toLowerCase(), c]))
   const requests: FakeNode["requests"] = []
   const client = createPublicClient({
+    chain,
     transport: custom({
       async request({ method, params }) {
         requests.push({ method, params })
