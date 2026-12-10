@@ -10,7 +10,6 @@ import { registerWallet } from "./modules/wallet/index.js"
 
 // New extended modules
 import { registerSwap } from "./modules/swap/index.js"
-import { registerBridge } from "./modules/bridge/index.js"
 import { registerGas } from "./modules/gas/index.js"
 import { registerMulticall } from "./modules/multicall/index.js"
 import { registerEvents } from "./modules/events/index.js"
@@ -35,7 +34,6 @@ export function registerEVM(server: McpServer) {
   
   // Extended modules
   registerSwap(server)
-  registerBridge(server)
   registerGas(server)
   registerMulticall(server)
   registerEvents(server)

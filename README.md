@@ -1,6 +1,6 @@
 # BNB Chain MCP Server
 
-BNB Chain MCP is a Model Context Protocol (MCP) server that gives AI assistants such as Claude, ChatGPT and Cursor 118 tools for BNB Smart Chain (BSC), opBNB and other EVM networks: blocks, tokens, swaps, bridges, staking, lending, governance, token security checks and BNB Greenfield decentralized storage. It runs over stdio, Streamable HTTP (`--http`) or SSE (`--sse`).
+BNB Chain MCP is a Model Context Protocol (MCP) server that gives AI assistants such as Claude, ChatGPT and Cursor 112 tools for BNB Smart Chain (BSC), opBNB and other EVM networks: blocks, tokens, swaps, staking, lending, governance, token security checks and BNB Greenfield decentralized storage. It runs over stdio, Streamable HTTP (`--http`) or SSE (`--sse`).
 
 [![npm](https://img.shields.io/npm/v/@nirholas/bnbchain-mcp?style=flat-square)](https://www.npmjs.com/package/@nirholas/bnbchain-mcp)
 [![MCP](https://img.shields.io/badge/MCP-server-purple?style=flat-square)](https://modelcontextprotocol.io)
@@ -76,7 +76,7 @@ The HTTP transport has no authentication and answers any origin. If `PRIVATE_KEY
 
 ## Tools
 
-The server registers **118 tools** in 21 modules. This is the exact list `tools/list` returns. Parameters for every tool are in the [tools reference](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/tools/).
+The server registers **112 tools** in 20 modules. This is the exact list `tools/list` returns. Parameters for every tool are in the [tools reference](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/tools/).
 
 | Module | Tools | Tool names |
 |--------|-------|------------|
@@ -88,7 +88,6 @@ The server registers **118 tools** in 21 modules. This is the exact list `tools/
 | Wallet | 4 | `get_address_from_private_key`, `transfer_native_token`, `approve_token_spending`, `transfer_erc20` |
 | NFT | 4 | `get_nft_info`, `get_erc1155_token_metadata`, `transfer_nft`, `transfer_erc1155` |
 | Swap / DEX (1inch, 0x, ParaSwap, PancakeSwap, Uniswap) | 6 | `get_swap_quote`, `execute_swap`, `get_best_route`, `get_dex_liquidity`, `get_price_impact`, `get_supported_dexs` |
-| Bridge (LayerZero, Stargate, Wormhole, Across) | 6 | `get_bridge_quote`, `execute_bridge`, `get_bridge_status`, `get_supported_bridges`, `estimate_bridge_time`, `get_bridge_fees` |
 | Gas | 7 | `get_gas_price`, `get_gas_prices_all_chains`, `get_eip1559_fees`, `estimate_gas`, `get_standard_gas_limits`, `calculate_tx_cost`, `get_gas_history` |
 | Multicall | 6 | `execute_multicall`, `get_multi_token_balances`, `get_multi_token_info`, `get_multi_native_balances`, `encode_call_data`, `batch_check_allowances` |
 | Events / Logs | 7 | `get_contract_logs`, `get_erc20_transfers`, `get_approval_events`, `get_logs_by_topic`, `get_event_topics`, `calculate_event_signature`, `get_recent_events` |
@@ -102,13 +101,13 @@ The server registers **118 tools** in 21 modules. This is the exact list `tools/
 | Governance (Snapshot, on-chain) | 6 | `get_proposal_details`, `cast_vote`, `get_voting_power`, `get_governance_params`, `check_vote_eligibility`, `calculate_proposal_id` |
 | BNB Greenfield storage | 18 | `gnfd_get_account_balance`, `gnfd_get_all_sps`, `gnfd_create_bucket`, `gnfd_create_file`, `gnfd_create_folder`, `gnfd_list_buckets`, `gnfd_list_objects`, `gnfd_delete_object`, `gnfd_delete_bucket`, `gnfd_get_bucket_info`, `gnfd_get_bucket_full_info`, `gnfd_get_object_info`, `gnfd_download_object`, `gnfd_get_payment_accounts`, `gnfd_create_payment_account`, `gnfd_deposit_to_payment`, `gnfd_withdraw_from_payment`, `gnfd_get_payment_account_info` |
 
-Write tools (`write_contract`, `transfer_*`, `execute_swap`, `execute_bridge`, `stake_tokens`, `cast_vote`, `create_erc20_token`, `gnfd_create_*` and similar) need `PRIVATE_KEY`; every other tool is read-only.
+Write tools (`write_contract`, `transfer_*`, `execute_swap`, `stake_tokens`, `cast_vote`, `create_erc20_token`, `gnfd_create_*` and similar) need `PRIVATE_KEY`; every other tool is read-only.
 
 ---
 
-Write tools (`write_contract`, `transfer_*`, `execute_swap`, `execute_bridge`, `stake_tokens`, `cast_vote`, `create_erc20_token`, `gnfd_create_*` and similar) need `PRIVATE_KEY` (or a `privateKey` argument); every other tool is read-only. The Greenfield tools default to the Greenfield testnet. Pass `network: "mainnet"` to use mainnet.
+Write tools (`write_contract`, `transfer_*`, `execute_swap`, `stake_tokens`, `cast_vote`, `create_erc20_token`, `gnfd_create_*` and similar) need `PRIVATE_KEY` (or a `privateKey` argument); every other tool is read-only. The Greenfield tools default to the Greenfield testnet. Pass `network: "mainnet"` to use mainnet.
 
-The server also registers 34 prompts (`analyze_token`, `security_audit`, `full_portfolio_analysis` and others), listed in the [prompts reference](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/prompts/).
+The server also registers 32 prompts (`analyze_token`, `security_audit`, `full_portfolio_analysis` and others), listed in the [prompts reference](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/prompts/).
 
 ## Supported networks
 
@@ -196,7 +195,7 @@ Report vulnerabilities privately through the repository's [security advisories](
 
 ## Hosted market-data endpoint
 
-A separate hosted gateway at `https://modelcontextprotocol.name/mcp/bnbchain-mcp` (Streamable HTTP, no install) exposes 6 market-data tools: `get_price`, `get_market_overview`, `search_coins`, `get_bsc_defi`, `get_bnb_price` and `get_bsc_token`. It is not this 118-tool server. List its tools with:
+A separate hosted gateway at `https://modelcontextprotocol.name/mcp/bnbchain-mcp` (Streamable HTTP, no install) exposes 6 market-data tools: `get_price`, `get_market_overview`, `search_coins`, `get_bsc_defi`, `get_bnb_price` and `get_bsc_token`. It is not this 112-tool server. List its tools with:
 
 ```bash
 curl -X POST https://modelcontextprotocol.name/mcp/bnbchain-mcp \
@@ -220,7 +219,7 @@ This repository also contains two servers for centralized exchange APIs, each pu
 ## FAQ
 
 ### What is BNB Chain MCP?
-An MCP server, published on npm as `@nirholas/bnbchain-mcp`, that gives AI clients 118 tools for BNB Chain, opBNB and other EVM networks, 18 of them for BNB Greenfield decentralized storage.
+An MCP server, published on npm as `@nirholas/bnbchain-mcp`, that gives AI clients 112 tools for BNB Chain, opBNB and other EVM networks, 18 of them for BNB Greenfield decentralized storage.
 
 ### How do I install it in Claude, Cursor or VS Code?
 See [Quick start](#quick-start). Every client launches `npx -y @nirholas/bnbchain-mcp@latest`; only the config file and key name differ (`mcpServers` for Claude Desktop and Cursor, `servers` for VS Code, `claude mcp add` for Claude Code).
@@ -229,7 +228,7 @@ See [Quick start](#quick-start). Every client launches `npx -y @nirholas/bnbchai
 `npx -y @nirholas/bnbchain-mcp@latest --http` serves Streamable HTTP at `http://localhost:3001/mcp`; `--sse` serves the legacy SSE transport. `PORT` changes the port.
 
 ### Does it need a private key?
-Only for tools that sign or send: contract writes, transfers, swaps, bridges, staking, votes, token creation and Greenfield writes. Set `PRIVATE_KEY` or pass a key in the tool call. Every other tool is read-only.
+Only for tools that sign or send: contract writes, transfers, swaps, staking, votes, token creation and Greenfield writes. Set `PRIVATE_KEY` or pass a key in the tool call. Every other tool is read-only.
 
 ### Does it need API keys, and what does it cost?
 No API keys. Tools read the chains through public RPC endpoints, so the only costs are the gas and fees of transactions you choose to sign. The npm package is free to download; see the license question below for usage terms.

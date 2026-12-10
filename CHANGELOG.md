@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- The bridge module (6 tools: `get_bridge_quote`, `execute_bridge`, `get_bridge_status`, `get_supported_bridges`, `estimate_bridge_time`, `get_bridge_fees`; 2 prompts: `analyze_bridge_route`, `bridge_portfolio`). Nothing real was behind it: quotes and fees were a flat 0.3% of the amount, times and supported chains were a static table, `execute_bridge` returned a "prepared" status without building or sending a transaction, and `get_bridge_status` always reported the destination as pending. The server has no bridge contract integration or aggregator API, so the tools were removed rather than renamed.
 - Unregistered code that no entry point reached: `src/modules/`, `src/vendors/`, `src/sperax/` and the deployment and mev EVM modules. It exposed no tools and is in git history.
 - Documentation pages and examples copied from another project that described tools this server does not have, the invented skills manifest (`SKILLS.md`), `.well-known/ai-plugin.json` and the fabricated demo images.
 

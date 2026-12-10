@@ -1,11 +1,11 @@
 ---
 title: AI tools for BSC, opBNB and Greenfield
-description: BNB Chain MCP is a Model Context Protocol server with 118 tools that lets Claude, ChatGPT and Cursor read BNB Smart Chain, opBNB and EVM networks, check token security, quote swaps and use BNB Greenfield storage.
+description: BNB Chain MCP is a Model Context Protocol server with 112 tools that lets Claude, ChatGPT and Cursor read BNB Smart Chain, opBNB and EVM networks, check token security, quote swaps and use BNB Greenfield storage.
 ---
 
 # BNB Chain MCP Server
 
-BNB Chain MCP is a Model Context Protocol (MCP) server that gives AI assistants such as Claude, ChatGPT and Cursor 118 tools for BNB Smart Chain (BSC), opBNB and other EVM networks: blocks, tokens, swaps, bridges, staking, lending, governance, token security checks and BNB Greenfield decentralized storage. It runs over stdio, Streamable HTTP or SSE.
+BNB Chain MCP is a Model Context Protocol (MCP) server that gives AI assistants such as Claude, ChatGPT and Cursor 112 tools for BNB Smart Chain (BSC), opBNB and other EVM networks: blocks, tokens, swaps, staking, lending, governance, token security checks and BNB Greenfield decentralized storage. It runs over stdio, Streamable HTTP or SSE.
 
 ```bash
 npx -y @nirholas/bnbchain-mcp@latest
@@ -37,7 +37,7 @@ For Claude Code run `claude mcp add bnbchain-mcp -- npx -y @nirholas/bnbchain-mc
 | Chain data | 9 | `get_latest_block`, `get_block_by_number`, `get_transaction`, `get_chain_info`, `read_contract` |
 | Tokens and NFTs | 8 | `get_erc20_token_info`, `get_native_balance`, `get_nft_info` |
 | Wallet and signatures | 11 | `transfer_native_token`, `sign_typed_data`, `create_permit_signature` |
-| DeFi | 28 | `get_swap_quote`, `get_bridge_quote`, `get_staking_apr`, `get_lending_rates`, `get_chainlink_price` |
+| DeFi | 22 | `get_swap_quote`, `get_staking_apr`, `get_lending_rates`, `get_chainlink_price` |
 | Security | 6 | `analyze_token_security`, `check_approval_risks`, `simulate_transaction` |
 | Gas, events, multicall | 20 | `get_eip1559_fees`, `get_contract_logs`, `get_multi_token_balances` |
 | Portfolio, ENS, governance | 18 | `get_multichain_portfolio`, `resolve_ens_name`, `get_voting_power` |
@@ -47,13 +47,13 @@ The [tools reference](mcp-server/tools.md) lists every tool with its parameters,
 
 ## Read-only by default
 
-Without `PRIVATE_KEY` the server only reads chain state. Tools that move funds or change state (`write_contract`, `transfer_*`, `execute_swap`, `execute_bridge`, `stake_tokens`, `cast_vote`, `create_erc20_token`, `gnfd_create_*`) sign with `PRIVATE_KEY` or a `privateKey` argument. See [configuration and security](reference/configuration.md).
+Without `PRIVATE_KEY` the server only reads chain state. Tools that move funds or change state (`write_contract`, `transfer_*`, `execute_swap`, `stake_tokens`, `cast_vote`, `create_erc20_token`, `gnfd_create_*`) sign with `PRIVATE_KEY` or a `privateKey` argument. See [configuration and security](reference/configuration.md).
 
 ## FAQ
 
 ### What is BNB Chain MCP?
 
-An MCP server, published on npm as `@nirholas/bnbchain-mcp`, that gives AI clients 118 tools for BNB Chain, opBNB and other EVM networks, 18 of them for BNB Greenfield storage.
+An MCP server, published on npm as `@nirholas/bnbchain-mcp`, that gives AI clients 112 tools for BNB Chain, opBNB and other EVM networks, 18 of them for BNB Greenfield storage.
 
 ### Does it need an API key or a private key?
 

@@ -4,7 +4,7 @@ Guide for coding agents (Codex, Claude Code, Cursor, Copilot, Gemini) working in
 
 ## What this repo is
 
-`@nirholas/bnbchain-mcp` is a Model Context Protocol server for BNB Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage. It registers 118 tools and 34 prompts and runs over stdio, Streamable HTTP (`--http`) or SSE (`--sse`). TypeScript, ESM, built with tsup, EVM access through viem, Greenfield through `@bnb-chain/greenfield-js-sdk`. Node.js `^22.20.0 || >=24.5.0`.
+`@nirholas/bnbchain-mcp` is a Model Context Protocol server for BNB Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage. It registers 112 tools and 32 prompts and runs over stdio, Streamable HTTP (`--http`) or SSE (`--sse`). TypeScript, ESM, built with tsup, EVM access through viem, Greenfield through `@bnb-chain/greenfield-js-sdk`. Node.js `^22.20.0 || >=24.5.0`.
 
 ## Commands that work
 
@@ -31,7 +31,7 @@ The server writes logs to stderr only (stdout carries MCP frames on stdio). Verb
 |------|----------|
 | `src/index.ts` | Entry point. Picks the transport from `--http`, `--sse` or stdio. |
 | `src/server/` | `base.ts` builds the `McpServer` (registers EVM and Greenfield), plus `stdio.ts`, `http.ts`, `sse.ts`. |
-| `src/evm/index.ts` | `registerEVM` registers the 20 EVM modules (blocks, contracts, network, tokens, transactions, wallet, nft, swap, bridge, gas, multicall, events, security, staking, signatures, lending, price-feeds, portfolio, domains, governance). |
+| `src/evm/index.ts` | `registerEVM` registers the 19 EVM modules (blocks, contracts, network, tokens, transactions, wallet, nft, swap, gas, multicall, events, security, staking, signatures, lending, price-feeds, portfolio, domains, governance). |
 | `src/evm/modules/<name>/` | One module: `tools.ts`, `prompts.ts`, `index.ts`. |
 | `src/evm/chains.ts` | Supported chains, name aliases and RPC URLs. |
 | `src/gnfd/` | Greenfield tools (`tools/account.ts`, `storage.ts`, `payment.ts`) and prompts. |

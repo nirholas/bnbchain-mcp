@@ -27,7 +27,6 @@ const MODULE_LABELS = {
   wallet: "Wallet",
   nft: "NFT",
   swap: "Swap and DEX",
-  bridge: "Bridge",
   gas: "Gas",
   multicall: "Multicall",
   events: "Events and logs",

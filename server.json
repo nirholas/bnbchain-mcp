@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nirholas/bnbchain-mcp",
   "title": "BNB Chain MCP",
-  "description": "MCP server for BNB Chain, opBNB and EVM networks: 118 tools, including BNB Greenfield storage.",
+  "description": "MCP server for BNB Chain, opBNB and EVM networks: 112 tools, including BNB Greenfield storage.",
   "repository": {
     "url": "https://github.com/nirholas/bnbchain-mcp",
     "source": "github"
@@ -52,7 +52,6 @@
         "smart-contracts",
         "tokens",
         "staking",
-        "bridge",
         "web3",
         "mcp",
         "ai"

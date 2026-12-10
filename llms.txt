@@ -1,13 +1,13 @@
 # BNB Chain MCP Server
 
-> Model Context Protocol (MCP) server that gives AI assistants 118 tools for BNB Smart Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage: blocks, tokens, swaps, bridges, staking, lending, governance, token security checks and file storage. Published on npm as @nirholas/bnbchain-mcp. Runs over stdio, Streamable HTTP or SSE. No API key needed; a wallet private key is only needed for tools that sign.
+> Model Context Protocol (MCP) server that gives AI assistants 112 tools for BNB Smart Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage: blocks, tokens, swaps, staking, lending, governance, token security checks and file storage. Published on npm as @nirholas/bnbchain-mcp. Runs over stdio, Streamable HTTP or SSE. No API key needed; a wallet private key is only needed for tools that sign.
 
 Install and run: `npx -y @nirholas/bnbchain-mcp@latest` (Node.js 22.20+ or 24.5+). Add `--http` for Streamable HTTP on http://localhost:3001/mcp, or `--sse` for legacy SSE. Environment variables the server reads: `PRIVATE_KEY` (optional, signing tools), `PORT` (default 3001), `LOG_LEVEL` (DEBUG, INFO, WARN, ERROR). The license is all rights reserved.
 
 ## Docs
 
 - [Overview and FAQ](https://bnbchain-mcp.modelcontextprotocol.name/): what it is, install, supported networks, common questions
-- [Tools reference](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/tools/): all 118 tools with parameters, generated from tools/list
+- [Tools reference](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/tools/): all 112 tools with parameters, generated from tools/list
 - [Prompts reference](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/prompts/): the 34 prompt templates
 - [Supported networks](https://bnbchain-mcp.modelcontextprotocol.name/mcp-server/networks/): chain IDs and accepted network names
 - [Client setup](https://bnbchain-mcp.modelcontextprotocol.name/integrations/clients/): Claude Desktop, Claude Code, Cursor, VS Code

@@ -1,6 +1,6 @@
 # BNB Chain MCP Server: full reference
 
-> Model Context Protocol server for BNB Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage. Package `@nirholas/bnbchain-mcp` version 1.0.5, 118 tools, 34 prompts. Generated from the server's own tools/list and prompts/list by scripts/generate-docs.mjs.
+> Model Context Protocol server for BNB Chain (BSC), opBNB, other EVM networks and BNB Greenfield storage. Package `@nirholas/bnbchain-mcp` version 1.0.5, 112 tools, 32 prompts. Generated from the server's own tools/list and prompts/list by scripts/generate-docs.mjs.
 
 Source: https://github.com/nirholas/bnbchain-mcp
 Docs: https://bnbchain-mcp.modelcontextprotocol.name/
@@ -70,15 +70,6 @@ Every EVM tool takes `network` (default `bsc`). Signing tools take `privateKey`,
 - `get_dex_liquidity`: Get liquidity information for a trading pair on a DEX. Parameters: `tokenA`, `tokenB`, `network`, `dex`.
 - `get_price_impact`: Calculate the price impact for a given trade size. Parameters: `tokenIn`, `tokenOut`, `amountIn`, `network`.
 - `get_supported_dexs`: List all supported DEXs on a specific network. Parameters: `network`.
-
-### Bridge (6)
-
-- `get_bridge_quote`: Get a quote for bridging tokens across chains. Parameters: `token`, `amount`, `sourceChain`, `destChain`, `bridge`.
-- `execute_bridge`: Execute a cross-chain bridge transfer. Parameters: `token`, `amount`, `sourceChain`, `destChain`, `bridge`, `privateKey`, `recipient`.
-- `get_bridge_status`: Track the status of a bridge transaction. Parameters: `txHash`, `sourceChain`, `bridge`.
-- `get_supported_bridges`: List all supported bridge protocols and their capabilities. Parameters: `sourceChain`, `destChain`.
-- `estimate_bridge_time`: Estimate how long a bridge transfer will take. Parameters: `sourceChain`, `destChain`, `bridge`.
-- `get_bridge_fees`: Get detailed fee breakdown for a bridge transfer. Parameters: `token`, `amount`, `sourceChain`, `destChain`, `bridge`.
 
 ### Gas (7)
 
@@ -212,8 +203,6 @@ Every EVM tool takes `network` (default `bsc`). Signing tools take `privateKey`,
 - `analyze_address`: Analyze an EVM address.
 - `analyze_swap`: Analyze a potential token swap and provide recommendations.
 - `optimize_swap_route`: Find the most optimal route for a large swap to minimize price impact.
-- `analyze_bridge_route`: Analyze and recommend the best bridge route for a cross-chain transfer.
-- `bridge_portfolio`: Help user bridge assets across multiple chains for portfolio optimization.
 - `optimize_gas`: Analyze and provide gas optimization recommendations for transactions.
 - `compare_chain_costs`: Compare transaction costs across different chains.
 - `batch_portfolio_check`: Check a complete portfolio using multicall for efficiency.

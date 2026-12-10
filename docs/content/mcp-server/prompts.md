@@ -1,11 +1,11 @@
 ---
 title: Prompts reference
-description: The 34 prompt templates the BNB Chain MCP server registers for token, transaction, wallet, DeFi and Greenfield analysis, with their arguments.
+description: The 32 prompt templates the BNB Chain MCP server registers for token, transaction, wallet, DeFi and Greenfield analysis, with their arguments.
 ---
 
 # Prompts reference
 
-The server registers **34 prompts**. Prompts are templates a client can offer to the user (for example as slash commands); each one tells the model which tools to call. Generated from `prompts/list` of version 1.0.5.
+The server registers **32 prompts**. Prompts are templates a client can offer to the user (for example as slash commands); each one tells the model which tools to call. Generated from `prompts/list` of version 1.0.5.
 
 ## `analyze_block`
 
@@ -91,26 +91,6 @@ Find the most optimal route for a large swap to minimize price impact.
 | `tokenIn` | yes | Token to sell |
 | `tokenOut` | yes | Token to buy |
 | `amount` | yes | Total amount to swap |
-
-## `analyze_bridge_route`
-
-Analyze and recommend the best bridge route for a cross-chain transfer.
-
-| Argument | Required | Description |
-|---|---|---|
-| `token` | yes | Token to bridge |
-| `amount` | yes | Amount to bridge |
-| `sourceChain` | yes | Source blockchain |
-| `destChain` | yes | Destination blockchain |
-
-## `bridge_portfolio`
-
-Help user bridge assets across multiple chains for portfolio optimization.
-
-| Argument | Required | Description |
-|---|---|---|
-| `wallet` | yes | Wallet address to analyze |
-| `targetChain` | yes | Target chain to consolidate assets |
 
 ## `optimize_gas`
 

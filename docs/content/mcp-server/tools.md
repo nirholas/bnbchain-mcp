@@ -1,11 +1,11 @@
 ---
 title: Tools reference
-description: All 118 tools the BNB Chain MCP server registers, grouped by module, with every parameter, type and default. Generated from the server's tools/list response.
+description: All 112 tools the BNB Chain MCP server registers, grouped by module, with every parameter, type and default. Generated from the server's tools/list response.
 ---
 
 # Tools reference
 
-The server registers **118 tools** in 21 modules. This page is generated from the `tools/list` response of version 1.0.5 by `scripts/generate-docs.mjs`.
+The server registers **112 tools** in 20 modules. This page is generated from the `tools/list` response of version 1.0.5 by `scripts/generate-docs.mjs`.
 
 Every EVM tool takes a `network` argument (default `bsc`). Tools that sign a transaction take a `privateKey` argument that defaults to the `PRIVATE_KEY` environment variable. Every other tool is read-only.
 
@@ -19,7 +19,6 @@ Every EVM tool takes a `network` argument (default `bsc`). Tools that sign a tra
 | [Wallet](#wallet) | 4 |
 | [NFT](#nft) | 4 |
 | [Swap and DEX](#swap-and-dex) | 6 |
-| [Bridge](#bridge) | 6 |
 | [Gas](#gas) | 7 |
 | [Multicall](#multicall) | 6 |
 | [Events and logs](#events-and-logs) | 7 |
@@ -328,75 +327,6 @@ List all supported DEXs on a specific network.
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `network` | string | no | Network name (e.g. 'bsc', 'opbnb', 'ethereum', 'base', etc.) or chain ID. Supports others main popular networks. Defaults to BSC mainnet. Default: `"bsc"`. |
-
-## Bridge
-
-### `get_bridge_quote`
-
-Get a quote for bridging tokens across chains.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `token` | string | yes | Token address to bridge |
-| `amount` | string | yes | Amount to bridge (in wei) |
-| `sourceChain` | string | yes | Source chain (e.g., 'ethereum', 'bsc') |
-| `destChain` | string | yes | Destination chain |
-| `bridge` | string | no | Specific bridge to use (stargate, layerzero, wormhole, across) |
-
-### `execute_bridge`
-
-Execute a cross-chain bridge transfer.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `token` | string | yes | Token address to bridge |
-| `amount` | string | yes | Amount to bridge (in wei) |
-| `sourceChain` | string | no | Network name (e.g. 'bsc', 'opbnb', 'ethereum', 'base', etc.) or chain ID. Supports others main popular networks. Defaults to BSC mainnet. Default: `"bsc"`. |
-| `destChain` | string | yes | Destination chain |
-| `bridge` | string | yes | Bridge to use (stargate, layerzero, wormhole, across) |
-| `privateKey` | string | no | Private key in hex format (with or without 0x prefix). SECURITY: This is used only for address derivation and is not stored. The private key will not be logged or displayed in chat history. |
-| `recipient` | string | no | Recipient address on destination chain (defaults to sender) |
-
-### `get_bridge_status`
-
-Track the status of a bridge transaction.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `txHash` | string | yes | Source chain transaction hash |
-| `sourceChain` | string | no | Network name (e.g. 'bsc', 'opbnb', 'ethereum', 'base', etc.) or chain ID. Supports others main popular networks. Defaults to BSC mainnet. Default: `"bsc"`. |
-| `bridge` | string | yes | Bridge protocol used |
-
-### `get_supported_bridges`
-
-List all supported bridge protocols and their capabilities.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `sourceChain` | string | no | Filter by source chain support |
-| `destChain` | string | no | Filter by destination chain support |
-
-### `estimate_bridge_time`
-
-Estimate how long a bridge transfer will take.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `sourceChain` | string | yes | Source chain |
-| `destChain` | string | yes | Destination chain |
-| `bridge` | string | no | Specific bridge (returns all if not specified) |
-
-### `get_bridge_fees`
-
-Get detailed fee breakdown for a bridge transfer.
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `token` | string | yes | Token to bridge |
-| `amount` | string | yes | Amount in wei |
-| `sourceChain` | string | yes | Source chain |
-| `destChain` | string | yes | Destination chain |
-| `bridge` | string | yes | Bridge protocol |
 
 ## Gas
 

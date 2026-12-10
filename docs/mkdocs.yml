@@ -1,6 +1,6 @@
 site_name: BNB Chain MCP Server
 site_url: https://bnbchain-mcp.modelcontextprotocol.name/
-site_description: BNB Chain MCP is a Model Context Protocol server with 118 tools that lets Claude, ChatGPT and Cursor read BNB Smart Chain, opBNB and EVM networks, check token security, quote swaps and use BNB Greenfield storage.
+site_description: BNB Chain MCP is a Model Context Protocol server with 112 tools that lets Claude, ChatGPT and Cursor read BNB Smart Chain, opBNB and EVM networks, check token security, quote swaps and use BNB Greenfield storage.
 site_author: nirholas
 
 repo_name: nirholas/bnbchain-mcp
