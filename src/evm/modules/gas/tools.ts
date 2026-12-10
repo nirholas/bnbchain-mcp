@@ -1,11 +1,12 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { Address, Hex } from "viem"
-import { formatGwei, parseGwei } from "viem"
+import { formatGwei, formatUnits, parseGwei } from "viem"
 import { z } from "zod"
 
 import { getPublicClient } from "@/evm/services/clients.js"
 import { mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam } from "../common/types.js"
+import { getChainlinkUsdPrice } from "../price-feeds/tools.js"
 
 // Chain-specific gas configurations
 const GAS_CONFIGS: Record<number, {
@@ -32,7 +33,6 @@ const STANDARD_GAS_LIMITS: Record<string, bigint> = {
   swap: 200000n,
   addLiquidity: 250000n,
   removeLiquidity: 200000n,
-  bridge: 150000n,
   nftMint: 100000n,
   nftTransfer: 80000n,
   contractDeploy: 500000n
@@ -291,7 +291,9 @@ export function registerGasTools(server: McpServer) {
         }
         
         const totalCost = BigInt(gasLimit) * gasPrice
-        const costInNative = Number(totalCost) / 1e18
+        const symbol = config?.nativeSymbol || "ETH"
+        const price = await getChainlinkUsdPrice(publicClient, chainId, symbol)
+        const usd = price ? Number(formatUnits(totalCost * price.answer, 18 + price.decimals)).toFixed(6) : null
 
         return mcpToolRes.success({
           network,
@@ -299,10 +301,19 @@ export function registerGasTools(server: McpServer) {
           gasPrice: formatGwei(gasPrice),
           totalCost: {
             wei: totalCost.toString(),
-            native: costInNative.toFixed(8),
-            symbol: config?.nativeSymbol || "ETH"
+            native: Number(formatUnits(totalCost, 18)).toFixed(8),
+            symbol,
+            usd
           },
-          note: "USD value requires price feed integration"
+          nativePriceUsd: price
+            ? {
+                pair: price.pair,
+                feed: price.feed,
+                price: formatUnits(price.answer, price.decimals),
+                updatedAt: new Date(Number(price.updatedAt) * 1000).toISOString()
+              }
+            : null,
+          ...(price ? {} : { usdNote: `No Chainlink ${symbol}/USD feed is configured for ${network}, so the USD cost is not available.` })
         })
       } catch (error) {
         return mcpToolRes.error(error, "calculating transaction cost")

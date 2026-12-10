@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Gas: `calculate_tx_cost` is described as returning native and USD cost but returned only a note that USD needs a price feed. It now prices the cost from the chain's Chainlink native token feed (with the feed address and update time), and returns `usd: null` with the reason on chains that have no configured feed, such as opBNB. `get_standard_gas_limits` no longer lists a `bridge` operation, which had no bridge behind it.
 - Domains: `check_ens_availability` called a name available when it did not resolve to an address (a registered name with no address record) and when the RPC call failed outright. It now asks the ENS `.eth` registrar (`available` and `nameExpires`), returns the expiry of a taken name, and reports a failed call as an error.
 - Governance: `calculate_proposal_id` hashed a JSON string and returned an id no Governor would use, while claiming to match OpenZeppelin. It now computes `keccak256(abi.encode(targets, values, calldatas, descriptionHash))` and returns the id as a uint256 (decimal and hex); the test pins it to the value the live ENS Governor returns for the same arguments.
 - Swap: `get_dex_liquidity` returned a placeholder message. It now reads the pair's reserves on chain (router `factory()`, factory `getPair`, pair `getReserves`, token decimals and symbols) from every configured Uniswap V2 style DEX on the network, or the one named by `dex`, and reports the DEXes that have no pair.

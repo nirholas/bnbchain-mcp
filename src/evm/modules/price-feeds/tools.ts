@@ -1,5 +1,5 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
-import type { Address } from "viem"
+import type { Address, PublicClient } from "viem"
 import { z } from "zod"
 
 import { getPublicClient } from "@/evm/services/clients.js"
@@ -94,6 +94,23 @@ const UNISWAP_POOL_ABI = [
     ]
   }
 ] as const
+
+/**
+ * Latest Chainlink USD price of a symbol (for example the chain's native
+ * token) from the feeds this module knows for chainId. Returns null when there
+ * is no feed for that symbol on that chain. The price is the raw answer and its
+ * decimals, so callers can do exact integer math.
+ */
+export async function getChainlinkUsdPrice(client: PublicClient, chainId: number, symbol: string) {
+  const pair = `${symbol}/USD`
+  const feed = CHAINLINK_FEEDS[chainId]?.[pair]
+  if (!feed) return null
+  const [[, answer, , updatedAt], decimals] = await Promise.all([
+    client.readContract({ address: feed, abi: CHAINLINK_AGGREGATOR_ABI, functionName: "latestRoundData" }),
+    client.readContract({ address: feed, abi: CHAINLINK_AGGREGATOR_ABI, functionName: "decimals" })
+  ])
+  return { pair, feed, answer, decimals, updatedAt }
+}
 
 export function registerPriceFeedsTools(server: McpServer) {
   // Get Chainlink price
