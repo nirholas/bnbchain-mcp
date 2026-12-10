@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Tool failures are now flagged `isError: true` in the MCP result. They came back as ordinary text starting with "Error", so a client could not tell a failure from a result.
 - Logging: every log line now goes to stderr (stdout carries only MCP frames), received messages are logged at DEBUG instead of ERROR, startup and shutdown at INFO, and colour codes are off when stderr is not a terminal. `LOG_LEVEL` controls verbosity.
 - Prompts: the 26 prompts that take arguments failed at `prompts/get` with `keyValidator._parse is not a function`; they now declare real zod argument schemas.
 - Events: `get_contract_logs`, `get_erc20_transfers`, `get_approval_events`, `get_logs_by_topic` and `get_recent_events` sent no topic filter to the node (viem `getLogs` has no `topics` option), so they returned unfiltered logs. They now use `eth_getLogs` with the topics.

@@ -53,6 +53,7 @@ export const mcpToolRes = {
   // Unified error handling
   error: (error: unknown, operation: string) => {
     return {
+      isError: true,
       content: [
         {
           type: "text" as const,
