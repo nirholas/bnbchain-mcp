@@ -15,7 +15,7 @@ Thanks for your interest in contributing! Every contribution helps make this pro
 1. Fork the repo
 2. Create a feature branch
 3. Make your changes
-4. Test thoroughly
+4. Run `npm run build && npm test` (see [AGENTS.md](AGENTS.md) for the commands that work)
 5. Submit a PR with a clear description
 
 ## Code of Conduct
@@ -24,4 +24,4 @@ Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Questions?
 
-Open an issue — there are no dumb questions.
+Open an issue. There are no dumb questions.

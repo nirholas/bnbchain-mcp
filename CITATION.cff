@@ -1,16 +1,20 @@
 cff-version: 1.2.0
 message: "If you use bnbchain-mcp, please cite it as below."
 type: software
-title: "bnbchain-mcp"
-abstract: "Developer tools for AI crypto agents  🛠️ Build apps with DeFi trading, DEX swaps, smart contract deployment, token operations, staking, bridging, wallet automation, honeypot detection, security analysis, price oracles, market data & protocol analytics on BSC and opBNB"
+title: "BNB Chain MCP Server"
+abstract: "Model Context Protocol server that gives AI assistants 118 tools for BNB Smart Chain, opBNB, other EVM networks and BNB Greenfield storage."
 authors:
   - alias: nirholas
     name: nirholas
 repository-code: "https://github.com/nirholas/bnbchain-mcp"
-url: "https://github.com/nirholas/bnbchain-mcp"
-license: MIT
-version: "1.0.0"
-date-released: "2026-02-11"
+url: "https://bnbchain-mcp.modelcontextprotocol.name"
+license: "LicenseRef-All-Rights-Reserved"
+version: "1.0.5"
+date-released: "2026-12-10"
 keywords:
-  - open-source
-  - nirholas
+  - mcp
+  - model-context-protocol
+  - bnb-chain
+  - bsc
+  - opbnb
+  - greenfield

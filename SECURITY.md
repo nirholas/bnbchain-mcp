@@ -2,14 +2,14 @@
 
 ## Overview
 
-bnbchain-mcp: Developer tools for AI crypto agents  🛠️ Build apps with DeFi trading, DEX swaps, smart contract deployment, token operations, staking, bridging, wallet automation, honeypot detection, security analysis, price oracles, market data & protocol analytics on BSC and opBNB
+bnbchain-mcp is a Model Context Protocol server for BNB Chain, opBNB, other EVM networks and BNB Greenfield storage. It can sign and send transactions when `PRIVATE_KEY` is set, so key handling is the main security concern.
 
 ## Reporting a Vulnerability
 
 If you discover a security issue, please report it responsibly:
 
 1. **Do NOT** open a public issue
-2. Email the maintainer or open a private security advisory on GitHub
+2. Use [private vulnerability reporting](https://github.com/nirholas/bnbchain-mcp/security/advisories/new)
 3. Include steps to reproduce the vulnerability
 4. Allow reasonable time for a fix before disclosure
 
@@ -17,7 +17,7 @@ If you discover a security issue, please report it responsibly:
 
 | Version | Supported |
 |---------|-----------|
-| latest  | ✅        |
+| latest  | yes       |
 
 ## Known upstream advisories
 
