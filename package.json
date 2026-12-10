@@ -60,16 +60,19 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@types/cors": "^2.8.19",
     "@types/express": "^4.17.25",
     "@types/node": "^20.0.0",
+    "elliptic": "file:vendor/elliptic",
     "eslint": "^9.39.0",
+    "globals": "^17.15.0",
+    "lodash.set": "file:vendor/lodash.set",
     "ts-node": "^10.9.0",
     "tsup": "^8.5.1",
     "typescript": "^5.3.0",
-    "vitest": "^4.1.10",
-    "elliptic": "file:vendor/elliptic",
-    "lodash.set": "file:vendor/lodash.set"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^4.1.10"
   },
   "engines": {
     "node": "^22.20.0 || >=24.5.0"
