@@ -4,7 +4,7 @@
  * @github github.com/nirholas
  * @license Apache-2.0
  */
-import { getClient } from "./client"
+import { getClient } from "./client.js"
 
 export const getSps = async (network: "testnet" | "mainnet") => {
   const client = getClient(network)

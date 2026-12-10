@@ -113,6 +113,22 @@ const MULTICALL3_ABI = [
   }
 ] as const
 
+type Aggregate3Call = { target: Address; allowFailure: boolean; callData: Hex }
+
+// aggregate3 is payable, so it is simulated with eth_call rather than read
+async function aggregate3(
+  publicClient: ReturnType<typeof getPublicClient>,
+  calls: Aggregate3Call[]
+) {
+  const { result } = await publicClient.simulateContract({
+    address: MULTICALL3_ADDRESS,
+    abi: MULTICALL3_ABI,
+    functionName: "aggregate3",
+    args: [calls]
+  })
+  return result
+}
+
 // ERC20 ABI for common calls
 const ERC20_ABI = [
   {
@@ -175,14 +191,9 @@ export function registerMulticallTools(server: McpServer) {
           callData: call.callData as Hex
         }))
 
-        const result = await publicClient.readContract({
-          address: MULTICALL3_ADDRESS,
-          abi: MULTICALL3_ABI,
-          functionName: "aggregate3",
-          args: [formattedCalls]
-        })
+        const result = await aggregate3(publicClient, formattedCalls)
 
-        const results = (result as Array<{ success: boolean; returnData: Hex }>).map((r, i) => ({
+        const results = result.map((r, i) => ({
           index: i,
           target: calls[i].target,
           success: r.success,
@@ -225,14 +236,9 @@ export function registerMulticallTools(server: McpServer) {
           })
         }))
 
-        const result = await publicClient.readContract({
-          address: MULTICALL3_ADDRESS,
-          abi: MULTICALL3_ABI,
-          functionName: "aggregate3",
-          args: [calls]
-        })
+        const result = await aggregate3(publicClient, calls)
 
-        const balances = (result as Array<{ success: boolean; returnData: Hex }>).map((r, i) => {
+        const balances = result.map((r, i) => {
           if (!r.success || r.returnData === "0x") {
             return {
               token: tokens[i],
@@ -305,14 +311,9 @@ export function registerMulticallTools(server: McpServer) {
           })
         }
 
-        const result = await publicClient.readContract({
-          address: MULTICALL3_ADDRESS,
-          abi: MULTICALL3_ABI,
-          functionName: "aggregate3",
-          args: [calls]
-        })
+        const result = await aggregate3(publicClient, calls)
 
-        const results = result as Array<{ success: boolean; returnData: Hex }>
+        const results = result
         const tokenInfos = tokens.map((token, i) => {
           const nameResult = results[i * 3]
           const symbolResult = results[i * 3 + 1]
@@ -388,14 +389,9 @@ export function registerMulticallTools(server: McpServer) {
           })
         }))
 
-        const result = await publicClient.readContract({
-          address: MULTICALL3_ADDRESS,
-          abi: MULTICALL3_ABI,
-          functionName: "aggregate3",
-          args: [calls]
-        })
+        const result = await aggregate3(publicClient, calls)
 
-        const balances = (result as Array<{ success: boolean; returnData: Hex }>).map((r, i) => {
+        const balances = result.map((r, i) => {
           if (!r.success) {
             return { address: addresses[i], balance: "0", error: "Call failed" }
           }
@@ -513,14 +509,9 @@ export function registerMulticallTools(server: McpServer) {
           })
         }))
 
-        const result = await publicClient.readContract({
-          address: MULTICALL3_ADDRESS,
-          abi: MULTICALL3_ABI,
-          functionName: "aggregate3",
-          args: [calls]
-        })
+        const result = await aggregate3(publicClient, calls)
 
-        const allowances = (result as Array<{ success: boolean; returnData: Hex }>).map((r, i) => {
+        const allowances = result.map((r, i) => {
           if (!r.success) {
             return {
               token: checks[i].token,

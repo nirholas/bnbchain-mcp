@@ -6,11 +6,11 @@
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
-import { registerAccountTools } from "./account"
-import { registerPaymentTools } from "./payment"
-import { registerStorageTools } from "./storage"
+import { registerAccountTools } from "./account.js"
+import { registerPaymentTools } from "./payment.js"
+import { registerStorageTools } from "./storage.js"
 
-export * from "./common"
+export * from "./common.js"
 
 /**
  * Register all Greenfield-related tools

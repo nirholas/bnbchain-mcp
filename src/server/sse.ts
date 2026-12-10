@@ -11,8 +11,8 @@ import cors from "cors"
 import express from "express"
 import type { Request, Response } from "express"
 
-import Logger from "@/utils/logger"
-import { startServer } from "./base"
+import Logger from "@/utils/logger.js"
+import { startServer } from "./base.js"
 
 export const startSSEServer = async () => {
   try {

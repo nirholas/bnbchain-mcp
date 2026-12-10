@@ -4,8 +4,8 @@ import { privateKeyToAccount } from "viem/accounts"
 import { z } from "zod"
 
 import * as services from "@/evm/services/index.js"
-import { mcpToolRes } from "@/utils/helper"
-import { defaultNetworkParam, privateKeyParam } from "../common/types"
+import { mcpToolRes } from "@/utils/helper.js"
+import { defaultNetworkParam, privateKeyParam } from "../common/types.js"
 
 export function registerTokenTools(server: McpServer) {
   // Get ERC20 token info

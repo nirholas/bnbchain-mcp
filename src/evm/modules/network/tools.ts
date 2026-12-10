@@ -4,7 +4,7 @@ import { z } from "zod"
 
 import { getRpcUrl, getSupportedNetworks } from "@/evm/chains.js"
 import * as services from "@/evm/services/index.js"
-import { mcpToolRes } from "@/utils/helper"
+import { mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam } from "../common/types.js"
 
 export function registerNetworkTools(server: McpServer) {

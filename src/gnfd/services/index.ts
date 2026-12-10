@@ -5,8 +5,8 @@
  * @license Apache-2.0
  */
 // Export main services
-export * from "./account"
-export * from "./bucket"
-export * from "./object"
-export * from "./sp"
-export * from "./payment"
+export * from "./account.js"
+export * from "./bucket.js"
+export * from "./object.js"
+export * from "./sp.js"
+export * from "./payment.js"

@@ -7,11 +7,6 @@ import { getPublicClient } from "@/evm/services/clients.js"
 import { mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam } from "../common/types.js"
 
-// Known malicious addresses (example - would be updated from external sources)
-const KNOWN_SCAM_ADDRESSES = new Set([
-  // These would be populated from security APIs
-])
-
 // Known scam patterns in contract bytecode
 const SCAM_PATTERNS = [
   { pattern: "99% tax", risk: "high", description: "Honeypot with extreme sell tax" },
@@ -238,9 +233,8 @@ export function registerSecurityTools(server: McpServer) {
     }
   )
 
-  // Inspect deployed bytecode. Named distinctly from the deployment module's
-  // verify_contract, which submits source code to a block explorer; this one
-  // only reads on-chain state.
+  // Inspect deployed bytecode. This only reads on-chain state; it does not
+  // verify source code against a block explorer.
   server.tool(
     "check_contract_bytecode",
     "Check whether an address holds contract bytecode and detect common proxy patterns",
@@ -374,8 +368,7 @@ export function registerSecurityTools(server: McpServer) {
           type: isContract ? "contract" : "eoa",
           balance: balance.toString(),
           nonce,
-          codeSize: isContract ? code.length : 0,
-          isKnownScam: KNOWN_SCAM_ADDRESSES.has(address.toLowerCase())
+          codeSize: isContract ? code.length : 0
         })
       } catch (error) {
         return mcpToolRes.error(error, "checking address type")

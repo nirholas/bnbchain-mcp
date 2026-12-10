@@ -80,7 +80,7 @@ Analyze a potential token swap and provide recommendations.
 | `tokenIn` | yes | Token to sell |
 | `tokenOut` | yes | Token to buy |
 | `amount` | yes | Amount to swap |
-| `network` | yes | Network to swap on |
+| `network` | no | Network to swap on |
 
 ## `optimize_swap_route`
 
@@ -128,7 +128,7 @@ Compare transaction costs across different chains.
 | Argument | Required | Description |
 |---|---|---|
 | `transactionType` | yes | Type of transaction |
-| `amount` | yes | Amount being transacted (for context) |
+| `amount` | no | Amount being transacted (for context) |
 
 ## `batch_portfolio_check`
 

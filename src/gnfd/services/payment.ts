@@ -4,15 +4,15 @@
  * @github github.com/nirholas
  * @license Apache-2.0
  */
-import { StreamAccountStatus } from "@bnb-chain/greenfield-cosmos-types/greenfield/payment/stream_record"
+import { StreamAccountStatus } from "@bnb-chain/greenfield-cosmos-types/greenfield/payment/stream_record.js"
 import { Long } from "@bnb-chain/greenfield-js-sdk"
 import { Hex, parseEther } from "viem"
 
-import { selectSp } from "@/gnfd/services/sp"
-import { ApiResponse, response } from "../util"
-import { getAccount } from "./account"
-import { getClient } from "./client"
-import { executeTransaction } from "./common"
+import { selectSp } from "@/gnfd/services/sp.js"
+import { ApiResponse, response } from "../util.js"
+import { getAccount } from "./account.js"
+import { getClient } from "./client.js"
+import { executeTransaction } from "./common.js"
 
 type StoreFeeConfig = {
   readPrice: string

@@ -4,7 +4,7 @@ import { z } from "zod"
 
 import { defaultNetworkParam } from "@/evm/modules/common/types.js"
 import * as services from "@/evm/services/index.js"
-import { mcpToolRes } from "@/utils/helper"
+import { mcpToolRes } from "@/utils/helper.js"
 
 export function registerContractTools(server: McpServer) {
   // Check if address is contract

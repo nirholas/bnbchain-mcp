@@ -7,10 +7,10 @@
  */
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp"
 
-import { startHTTPServer } from "./server/http"
-import { startSSEServer } from "./server/sse"
-import { startStdioServer } from "./server/stdio"
-import logger from "./utils/logger"
+import { startHTTPServer } from "./server/http.js"
+import { startSSEServer } from "./server/sse.js"
+import { startStdioServer } from "./server/stdio.js"
+import logger from "./utils/logger.js"
 
 const args = process.argv.slice(2)
 const sseMode = args.includes("--sse") || args.includes("-s")

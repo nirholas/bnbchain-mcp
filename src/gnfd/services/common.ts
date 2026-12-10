@@ -4,12 +4,12 @@
  * @github github.com/nirholas
  * @license Apache-2.0
  */
-import { BaseAccount } from "@bnb-chain/greenfield-cosmos-types/cosmos/auth/v1beta1/auth"
+import { BaseAccount } from "@bnb-chain/greenfield-cosmos-types/cosmos/auth/v1beta1/auth.js"
 import { type TxResponse } from "@bnb-chain/greenfield-js-sdk"
 import type { Hex } from "viem"
 
-import Logger from "@/utils/logger"
-import { response, type ApiResponse } from "../util"
+import Logger from "@/utils/logger.js"
+import { response, type ApiResponse } from "../util.js"
 
 /**
  * Execute a transaction with proper error handling

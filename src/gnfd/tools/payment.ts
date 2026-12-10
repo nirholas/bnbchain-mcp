@@ -8,9 +8,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { Hex } from "viem"
 import { z } from "zod"
 
-import * as services from "@/gnfd/services"
-import { mcpToolRes } from "@/utils/helper"
-import { networkParam, privateKeyParam } from "./common"
+import * as services from "@/gnfd/services/index.js"
+import { mcpToolRes } from "@/utils/helper.js"
+import { networkParam, privateKeyParam } from "./common.js"
 
 export function registerPaymentTools(server: McpServer) {
   // get payment account

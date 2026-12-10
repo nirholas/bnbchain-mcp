@@ -5,15 +5,15 @@
  * @license Apache-2.0
  */
 import { IQuotaProps, Long, VisibilityType } from "@bnb-chain/greenfield-js-sdk"
-import { BucketInfo } from "@bnb-chain/greenfield-js-sdk/dist/esm/types/sp/Common"
+import type { BucketInfo } from "@bnb-chain/greenfield-cosmos-types/greenfield/storage/types.js"
 import type { Hex } from "viem"
 
-import Logger from "@/utils/logger"
-import { ApiResponse, response } from "../util"
-import { getAccount } from "./account"
-import { getClient } from "./client"
-import { executeTransaction } from "./common"
-import { selectSp } from "./sp"
+import Logger from "@/utils/logger.js"
+import { ApiResponse, response } from "../util.js"
+import { getAccount } from "./account.js"
+import { getClient } from "./client.js"
+import { executeTransaction } from "./common.js"
+import { selectSp } from "./sp.js"
 
 // Define bucket response type
 interface BucketData {

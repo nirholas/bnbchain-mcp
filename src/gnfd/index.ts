@@ -8,8 +8,8 @@ import "reflect-metadata"
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp"
 
-import { registerGnfdPrompts } from "./prompts"
-import { registerGnfdTools } from "./tools/"
+import { registerGnfdPrompts } from "./prompts.js"
+import { registerGnfdTools } from "./tools/index.js"
 
 export const registerGnfd = (server: McpServer) => {
   registerGnfdTools(server)

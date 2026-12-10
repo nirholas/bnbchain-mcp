@@ -3,8 +3,8 @@ import type { Hex } from "viem"
 import { z } from "zod"
 
 import * as services from "@/evm/services/index.js"
-import { mcpToolRes } from "@/utils/helper"
-import { defaultNetworkParam, privateKeyParam } from "../common/types"
+import { mcpToolRes } from "@/utils/helper.js"
+import { defaultNetworkParam, privateKeyParam } from "../common/types.js"
 
 export function registerWalletTools(server: McpServer) {
   // Get address from private key

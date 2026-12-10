@@ -18,17 +18,17 @@ import {
   RedundancyType,
   VisibilityType
 } from "@bnb-chain/greenfield-js-sdk"
-import { ObjectInfo } from "@bnb-chain/greenfield-js-sdk/dist/esm/types/sp/Common"
+import type { ObjectInfo } from "@bnb-chain/greenfield-cosmos-types/greenfield/storage/types.js"
 import { NodeAdapterReedSolomon } from "@bnb-chain/reed-solomon/node.adapter"
 import type { Hex } from "viem"
 
-import Logger from "@/utils/logger"
-import { getMimeType, response, type ApiResponse } from "../util"
-import { getAccount } from "./account"
-import { createBucket } from "./bucket"
-import { getClient } from "./client"
-import { executeTransaction } from "./common"
-import { selectSp } from "./sp"
+import Logger from "@/utils/logger.js"
+import { getMimeType, response, type ApiResponse } from "../util.js"
+import { getAccount } from "./account.js"
+import { createBucket } from "./bucket.js"
+import { getClient } from "./client.js"
+import { executeTransaction } from "./common.js"
+import { selectSp } from "./sp.js"
 
 // Define file response type
 interface FileData {

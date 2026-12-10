@@ -13,6 +13,7 @@ const GOVERNOR_ABI = [
   {
     name: "propose",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [
       { name: "targets", type: "address[]" },
       { name: "values", type: "uint256[]" },
@@ -24,6 +25,7 @@ const GOVERNOR_ABI = [
   {
     name: "castVote",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [
       { name: "proposalId", type: "uint256" },
       { name: "support", type: "uint8" }
@@ -33,6 +35,7 @@ const GOVERNOR_ABI = [
   {
     name: "castVoteWithReason",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [
       { name: "proposalId", type: "uint256" },
       { name: "support", type: "uint8" },
@@ -251,6 +254,7 @@ export function registerGovernanceTools(server: McpServer) {
         let hash: Hex
         if (reason) {
           hash = await walletClient.writeContract({
+            chain: walletClient.chain,
             address: governorAddress as Address,
             abi: GOVERNOR_ABI,
             functionName: "castVoteWithReason",
@@ -259,6 +263,7 @@ export function registerGovernanceTools(server: McpServer) {
           })
         } else {
           hash = await walletClient.writeContract({
+            chain: walletClient.chain,
             address: governorAddress as Address,
             abi: GOVERNOR_ABI,
             functionName: "castVote",

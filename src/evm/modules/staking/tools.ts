@@ -13,30 +13,35 @@ const STAKING_ABI = [
   {
     name: "stake",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [{ name: "amount", type: "uint256" }],
     outputs: []
   },
   {
     name: "unstake",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [{ name: "amount", type: "uint256" }],
     outputs: []
   },
   {
     name: "withdraw",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [],
     outputs: []
   },
   {
     name: "claimRewards",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [],
     outputs: []
   },
   {
     name: "getReward",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [],
     outputs: []
   },
@@ -227,6 +232,7 @@ export function registerStakingTools(server: McpServer) {
         })
 
         const hash = await walletClient.writeContract({
+          chain: walletClient.chain,
           address: stakingContract as Address,
           abi: STAKING_ABI,
           functionName: "stake",
@@ -280,6 +286,7 @@ export function registerStakingTools(server: McpServer) {
           })
 
           hash = await walletClient.writeContract({
+            chain: walletClient.chain,
             address: stakingContract as Address,
             abi: STAKING_ABI,
             functionName: "unstake",
@@ -289,6 +296,7 @@ export function registerStakingTools(server: McpServer) {
         } catch {
           // Try withdraw instead
           hash = await walletClient.writeContract({
+            chain: walletClient.chain,
             address: stakingContract as Address,
             abi: STAKING_ABI,
             functionName: "withdraw",
@@ -352,6 +360,7 @@ export function registerStakingTools(server: McpServer) {
         let hash: Hex
         try {
           hash = await walletClient.writeContract({
+            chain: walletClient.chain,
             address: stakingContract as Address,
             abi: STAKING_ABI,
             functionName: "claimRewards",
@@ -359,6 +368,7 @@ export function registerStakingTools(server: McpServer) {
           })
         } catch {
           hash = await walletClient.writeContract({
+            chain: walletClient.chain,
             address: stakingContract as Address,
             abi: STAKING_ABI,
             functionName: "getReward",
@@ -461,7 +471,7 @@ export function registerStakingTools(server: McpServer) {
             name,
             address
           })),
-          note: protocols.length === 0 
+          note: Object.keys(protocols).length === 0 
             ? "No pre-configured protocols for this network"
             : "Use get_staking_position to check your positions"
         })

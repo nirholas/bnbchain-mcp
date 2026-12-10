@@ -3,8 +3,8 @@ import type { Hash } from "viem"
 import { z } from "zod"
 
 import * as services from "@/evm/services/index.js"
-import { mcpToolRes } from "@/utils/helper"
-import { defaultNetworkParam } from "../common/types"
+import { mcpToolRes } from "@/utils/helper.js"
+import { defaultNetworkParam } from "../common/types.js"
 
 export function registerBlockTools(server: McpServer) {
   // Get block by hash for a specific network

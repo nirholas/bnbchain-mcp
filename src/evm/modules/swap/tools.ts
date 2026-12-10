@@ -44,6 +44,7 @@ const ERC20_ABI = [
   {
     name: "approve",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [
       { name: "spender", type: "address" },
       { name: "amount", type: "uint256" }
@@ -53,6 +54,7 @@ const ERC20_ABI = [
   {
     name: "allowance",
     type: "function",
+    stateMutability: "view",
     inputs: [
       { name: "owner", type: "address" },
       { name: "spender", type: "address" }
@@ -66,6 +68,7 @@ const UNISWAP_V2_ROUTER_ABI = [
   {
     name: "getAmountsOut",
     type: "function",
+    stateMutability: "view",
     inputs: [
       { name: "amountIn", type: "uint256" },
       { name: "path", type: "address[]" }
@@ -75,6 +78,7 @@ const UNISWAP_V2_ROUTER_ABI = [
   {
     name: "swapExactTokensForTokens",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [
       { name: "amountIn", type: "uint256" },
       { name: "amountOutMin", type: "uint256" },
@@ -87,6 +91,7 @@ const UNISWAP_V2_ROUTER_ABI = [
   {
     name: "swapExactETHForTokens",
     type: "function",
+    stateMutability: "payable",
     inputs: [
       { name: "amountOutMin", type: "uint256" },
       { name: "path", type: "address[]" },
@@ -98,6 +103,7 @@ const UNISWAP_V2_ROUTER_ABI = [
   {
     name: "swapExactTokensForETH",
     type: "function",
+    stateMutability: "nonpayable",
     inputs: [
       { name: "amountIn", type: "uint256" },
       { name: "amountOutMin", type: "uint256" },
@@ -208,6 +214,7 @@ export function registerSwapTools(server: McpServer) {
         if (allowance < BigInt(amountIn)) {
           // Approve router to spend tokens
           const approveHash = await walletClient.writeContract({
+            chain: walletClient.chain,
             address: tokenIn as Address,
             abi: ERC20_ABI,
             functionName: "approve",
@@ -219,6 +226,7 @@ export function registerSwapTools(server: McpServer) {
 
         // Execute swap
         const hash = await walletClient.writeContract({
+          chain: walletClient.chain,
           address: routerAddress,
           abi: UNISWAP_V2_ROUTER_ABI,
           functionName: "swapExactTokensForTokens",

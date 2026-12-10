@@ -19,7 +19,7 @@ export function registerSecurityPrompts(server: McpServer) {
 
 Use the security tools to:
 1. Analyze token security with analyze_token_security
-2. Verify contract code with verify_contract
+2. Inspect the deployed bytecode with check_contract_bytecode
 3. Check address type with check_address_type
 4. Review any transaction data if available
 

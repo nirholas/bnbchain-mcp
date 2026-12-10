@@ -8,8 +8,8 @@ import "dotenv/config"
 
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 
-import Logger from "@/utils/logger"
-import { startServer } from "./base"
+import Logger from "@/utils/logger.js"
+import { startServer } from "./base.js"
 
 // Start the server
 export const startStdioServer = async () => {

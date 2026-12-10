@@ -1,11 +1,38 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { Address, Hex } from "viem"
-import { decodeEventLog, parseAbiItem, keccak256, toHex } from "viem"
+import { decodeEventLog, formatLog, keccak256, numberToHex, parseAbiItem, toHex } from "viem"
 import { z } from "zod"
 
 import { getPublicClient } from "@/evm/services/clients.js"
 import { mcpToolRes } from "@/utils/helper.js"
 import { defaultNetworkParam } from "../common/types.js"
+
+type LogTopics = readonly (Hex | null)[]
+
+// viem's getLogs only filters by a parsed event, so raw topic filters go
+// through eth_getLogs and the response is formatted into viem Log objects
+export async function getLogsByTopics(
+  publicClient: ReturnType<typeof getPublicClient>,
+  filter: {
+    address?: Address
+    fromBlock: bigint
+    toBlock: bigint
+    topics?: LogTopics
+  }
+) {
+  const rpcLogs = await publicClient.request({
+    method: "eth_getLogs",
+    params: [
+      {
+        address: filter.address,
+        fromBlock: numberToHex(filter.fromBlock),
+        toBlock: numberToHex(filter.toBlock),
+        topics: filter.topics ? [...filter.topics] : undefined
+      }
+    ]
+  })
+  return rpcLogs.map(log => formatLog(log))
+}
 
 // Common event signatures
 const COMMON_EVENTS: Record<string, { signature: string; topic: Hex }> = {
@@ -64,7 +91,7 @@ export function registerEventsTools(server: McpServer) {
           topics = [keccak256(toHex(eventSignature))]
         }
 
-        const logs = await publicClient.getLogs({
+        const logs = await getLogsByTopics(publicClient, {
           address: contractAddress as Address,
           fromBlock: from,
           toBlock: to,
@@ -121,7 +148,7 @@ export function registerEventsTools(server: McpServer) {
           toAddress ? `0x000000000000000000000000${toAddress.slice(2).toLowerCase()}` as Hex : null
         ]
 
-        const logs = await publicClient.getLogs({
+        const logs = await getLogsByTopics(publicClient, {
           address: tokenAddress as Address,
           fromBlock: from,
           toBlock: to,
@@ -192,7 +219,7 @@ export function registerEventsTools(server: McpServer) {
           spenderAddress ? `0x000000000000000000000000${spenderAddress.slice(2).toLowerCase()}` as Hex : null
         ]
 
-        const logs = await publicClient.getLogs({
+        const logs = await getLogsByTopics(publicClient, {
           address: tokenAddress as Address | undefined,
           fromBlock: from,
           toBlock: to,
@@ -265,11 +292,11 @@ export function registerEventsTools(server: McpServer) {
           topic2 ? topic2 as Hex : null
         ]
 
-        const logs = await publicClient.getLogs({
+        const logs = await getLogsByTopics(publicClient, {
           address: contractAddress as Address | undefined,
           fromBlock: from,
           toBlock: to,
-          topics: topics as [Hex, ...Hex[]]
+          topics
         })
 
         return mcpToolRes.success({
@@ -364,7 +391,7 @@ export function registerEventsTools(server: McpServer) {
         
         const topic = keccak256(toHex(eventSignature))
 
-        const logs = await publicClient.getLogs({
+        const logs = await getLogsByTopics(publicClient, {
           address: contractAddress as Address,
           fromBlock: latestBlock - BigInt(blocksBack),
           toBlock: latestBlock,

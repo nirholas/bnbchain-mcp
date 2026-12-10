@@ -6,7 +6,7 @@
  */
 import { Client } from "@bnb-chain/greenfield-js-sdk"
 
-import { MAINNET, TESTNET } from "../constants"
+import { MAINNET, TESTNET } from "../constants.js"
 
 const getRpcUrl = (network: "testnet" | "mainnet") => {
   return network === "testnet" ? TESTNET.rpcUrl : MAINNET.rpcUrl

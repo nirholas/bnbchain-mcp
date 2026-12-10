@@ -12,9 +12,9 @@ import cors from "cors"
 import express from "express"
 import type { Request, Response } from "express"
 
-import Logger from "@/utils/logger"
-import { PACKAGE_VERSION } from "@/utils/version"
-import { startServer } from "./base"
+import Logger from "@/utils/logger.js"
+import { PACKAGE_VERSION } from "@/utils/version.js"
+import { startServer } from "./base.js"
 
 /**
  * HTTP-based MCP Server for ChatGPT Developer Mode
