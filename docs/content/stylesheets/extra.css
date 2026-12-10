@@ -1,11 +1,11 @@
-/* Custom styles for Sperax MCP documentation */
+/* Custom styles for the BNB Chain MCP documentation */
 
 /* Neutral Black & White Theme */
 :root {
-  --sperax-primary: #000000;
-  --sperax-secondary: #333333;
-  --sperax-accent: #666666;
-  --sperax-dark: #111111;
+  --bnbmcp-primary: #000000;
+  --bnbmcp-secondary: #333333;
+  --bnbmcp-accent: #666666;
+  --bnbmcp-dark: #111111;
 }
 
 /* Override MkDocs Material primary color for neutral theme */

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {% set site_root = config.site_url | trim("/") %}
+  {% set page_title = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else "Page not found")) %}
+  {% set page_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) %}
+  {% set is_home = page and page.is_homepage %}
+  {% set page_url = page.canonical_url if page and page.canonical_url else config.site_url %}
+  {% set og_image = site_root ~ "/assets/og-image.png" %}
+  <meta property="og:type" content="{{ 'website' if is_home else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ (config.site_name ~ ': ' ~ page_title) if is_home else (page_title ~ ' - ' ~ config.site_name) }}">
+  <meta property="og:description" content="{{ page_desc }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BNB Chain MCP Server: 118 tools for BNB Smart Chain, opBNB and Greenfield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ (config.site_name ~ ': ' ~ page_title) if is_home else (page_title ~ ' - ' ~ config.site_name) }}">
+  <meta name="twitter:description" content="{{ page_desc }}">
+  <meta name="twitter:image" content="{{ og_image }}">
+  {% if is_home %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": site_root ~ "/#website",
+        "url": site_root ~ "/",
+        "name": config.site_name,
+        "description": config.site_description,
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": site_root ~ "/#software",
+        "name": "BNB Chain MCP Server",
+        "alternateName": "@nirholas/bnbchain-mcp",
+        "description": config.site_description,
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux (Node.js 22.20 or later)",
+        "softwareVersion": "1.0.5",
+        "url": site_root ~ "/",
+        "downloadUrl": "https://www.npmjs.com/package/@nirholas/bnbchain-mcp",
+        "codeRepository": "https://github.com/nirholas/bnbchain-mcp",
+        "installUrl": "https://www.npmjs.com/package/@nirholas/bnbchain-mcp",
+        "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"},
+        "isPartOf": {"@id": site_root ~ "/#website"}
+      }
+    ]
+  } | tojson }}</script>
+  {% elif page and page.title %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": page_title,
+    "description": page_desc,
+    "url": page_url,
+    "inLanguage": "en",
+    "isPartOf": {"@type": "WebSite", "name": config.site_name, "url": site_root ~ "/"},
+    "about": {"@type": "SoftwareApplication", "name": "BNB Chain MCP Server", "url": site_root ~ "/"},
+    "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}
+  } | tojson }}</script>
+  {% endif %}
+{% endblock %}

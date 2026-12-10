@@ -1,3 +1,7 @@
+---
+description: How the bundled Binance and Binance.US MCP server directories are synced to their standalone repositories with git subtree.
+---
+
 # Standalone Repository Sync
 
 This monorepo contains two Binance MCP servers that are also published as standalone repositories:
