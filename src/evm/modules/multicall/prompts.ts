@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 export function registerMulticallPrompts(server: McpServer) {
@@ -5,8 +6,8 @@ export function registerMulticallPrompts(server: McpServer) {
     "batch_portfolio_check",
     "Check a complete portfolio using multicall for efficiency",
     {
-      address: { description: "Wallet address to analyze", required: true },
-      network: { description: "Network to check", required: true }
+      address: z.string().describe("Wallet address to analyze"),
+      network: z.string().describe("Network to check")
     },
     ({ address, network }) => ({
       messages: [
@@ -37,7 +38,7 @@ Provide a formatted portfolio report including:
     "optimize_batch_calls",
     "Help optimize multiple contract calls into efficient batches",
     {
-      calls: { description: "Description of the calls you need to make", required: true }
+      calls: z.string().describe("Description of the calls you need to make")
     },
     ({ calls }) => ({
       messages: [

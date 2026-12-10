@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 export function registerSignaturesPrompts(server: McpServer) {
@@ -5,9 +6,9 @@ export function registerSignaturesPrompts(server: McpServer) {
     "create_gasless_approval",
     "Help create a gasless token approval using EIP-2612 permit",
     {
-      tokenAddress: { description: "Token contract address", required: true },
-      spender: { description: "Address to approve", required: true },
-      amount: { description: "Amount to approve", required: true }
+      tokenAddress: z.string().describe("Token contract address"),
+      spender: z.string().describe("Address to approve"),
+      amount: z.string().describe("Amount to approve")
     },
     ({ tokenAddress, spender, amount }) => ({
       messages: [
@@ -36,9 +37,9 @@ Then use create_permit_signature to generate the signature.`
     "verify_signature_authenticity",
     "Verify that a signature is authentic and from the expected signer",
     {
-      signature: { description: "Signature to verify", required: true },
-      message: { description: "Original message", required: true },
-      expectedSigner: { description: "Expected signer address", required: true }
+      signature: z.string().describe("Signature to verify"),
+      message: z.string().describe("Original message"),
+      expectedSigner: z.string().describe("Expected signer address")
     },
     ({ signature, message, expectedSigner }) => ({
       messages: [

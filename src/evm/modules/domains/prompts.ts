@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 export function registerDomainsPrompts(server: McpServer) {
@@ -5,7 +6,7 @@ export function registerDomainsPrompts(server: McpServer) {
     "ens_profile_lookup",
     "Get a complete ENS profile for a name or address",
     {
-      identifier: { description: "ENS name or Ethereum address", required: true }
+      identifier: z.string().describe("ENS name or Ethereum address")
     },
     ({ identifier }) => ({
       messages: [
@@ -48,7 +49,7 @@ Format as:
     "identify_addresses",
     "Identify multiple addresses by their ENS names",
     {
-      addresses: { description: "Comma-separated list of addresses", required: true }
+      addresses: z.string().describe("Comma-separated list of addresses")
     },
     ({ addresses }) => ({
       messages: [

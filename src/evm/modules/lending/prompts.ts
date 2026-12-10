@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 export function registerLendingPrompts(server: McpServer) {
@@ -5,8 +6,8 @@ export function registerLendingPrompts(server: McpServer) {
     "analyze_lending_position",
     "Analyze a lending position and provide risk assessment",
     {
-      walletAddress: { description: "Wallet address", required: true },
-      network: { description: "Network", required: true }
+      walletAddress: z.string().describe("Wallet address"),
+      network: z.string().describe("Network")
     },
     ({ walletAddress, network }) => ({
       messages: [
@@ -52,8 +53,8 @@ Provide:
     "optimize_lending_strategy",
     "Help optimize lending and borrowing strategy",
     {
-      goal: { description: "User's goal (e.g., maximize yield, minimize risk)", required: true },
-      network: { description: "Network", required: true }
+      goal: z.string().describe("User's goal (e.g., maximize yield, minimize risk)"),
+      network: z.string().describe("Network")
     },
     ({ goal, network }) => ({
       messages: [

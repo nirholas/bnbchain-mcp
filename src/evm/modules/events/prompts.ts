@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 export function registerEventsPrompts(server: McpServer) {
@@ -5,8 +6,8 @@ export function registerEventsPrompts(server: McpServer) {
     "analyze_contract_activity",
     "Analyze event activity for a contract to understand usage patterns",
     {
-      contractAddress: { description: "Contract address to analyze", required: true },
-      network: { description: "Network", required: true }
+      contractAddress: z.string().describe("Contract address to analyze"),
+      network: z.string().describe("Network")
     },
     ({ contractAddress, network }) => ({
       messages: [
@@ -58,8 +59,8 @@ Provide:
     "track_wallet_activity",
     "Track all event activity for a specific wallet",
     {
-      walletAddress: { description: "Wallet address to track", required: true },
-      network: { description: "Network", required: true }
+      walletAddress: z.string().describe("Wallet address to track"),
+      network: z.string().describe("Network")
     },
     ({ walletAddress, network }) => ({
       messages: [

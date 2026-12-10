@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 export function registerBridgePrompts(server: McpServer) {
@@ -5,10 +6,10 @@ export function registerBridgePrompts(server: McpServer) {
     "analyze_bridge_route",
     "Analyze and recommend the best bridge route for a cross-chain transfer",
     {
-      token: { description: "Token to bridge", required: true },
-      amount: { description: "Amount to bridge", required: true },
-      sourceChain: { description: "Source blockchain", required: true },
-      destChain: { description: "Destination blockchain", required: true }
+      token: z.string().describe("Token to bridge"),
+      amount: z.string().describe("Amount to bridge"),
+      sourceChain: z.string().describe("Source blockchain"),
+      destChain: z.string().describe("Destination blockchain")
     },
     ({ token, amount, sourceChain, destChain }) => ({
       messages: [
@@ -55,8 +56,8 @@ Format your response as:
     "bridge_portfolio",
     "Help user bridge assets across multiple chains for portfolio optimization",
     {
-      wallet: { description: "Wallet address to analyze", required: true },
-      targetChain: { description: "Target chain to consolidate assets", required: true }
+      wallet: z.string().describe("Wallet address to analyze"),
+      targetChain: z.string().describe("Target chain to consolidate assets")
     },
     ({ wallet, targetChain }) => ({
       messages: [
