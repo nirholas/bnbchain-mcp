@@ -744,7 +744,7 @@ Get a user's lending/borrowing position on a protocol.
 
 ### `get_lending_rates`
 
-Get current supply and borrow rates for a lending market.
+Get current supply and borrow rates for a lending market. Aave markets need the asset address; Compound markets do not.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

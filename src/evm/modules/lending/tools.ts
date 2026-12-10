@@ -191,7 +191,7 @@ export function registerLendingTools(server: McpServer) {
   // Get market rates
   server.tool(
     "get_lending_rates",
-    "Get current supply and borrow rates for a lending market",
+    "Get current supply and borrow rates for a lending market. Aave markets need the asset address; Compound markets do not.",
     {
       network: defaultNetworkParam,
       protocol: z.string().describe("Lending protocol name"),
@@ -272,7 +272,7 @@ export function registerLendingTools(server: McpServer) {
           })
         }
 
-        return mcpToolRes.error(new Error("Could not fetch rates"), "getting lending rates")
+        return mcpToolRes.error(new Error(`${protocol} rates need an asset address (the asset parameter)`), "getting lending rates")
       } catch (error) {
         return mcpToolRes.error(error, "getting lending rates")
       }

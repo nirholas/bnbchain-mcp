@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Lending: `get_lending_rates` on an Aave market without an `asset` failed with "Could not fetch rates"; the error and the tool description now say the asset address is needed.
 - Staking: `get_staking_apr` returned `0%` when the contract lacked `rewardRate()` or `totalSupply()`, as if the pool paid nothing. It now returns `estimatedAPR: null` and names the missing getter, reports an empty pool as such, and does the calculation in integer math. The `get_staking_protocols` empty-network note now has a regression test.
 - Security: `check_contract_bytecode` linked every contract to etherscan.io whatever the network, reported the code size in hex characters, and labelled a byte pattern that is not UUPS as a UUPS proxy. It now detects EIP-1167 clones (with their target) and ERC-1967 proxies (implementation read from the storage slot), reports the size in bytes, and links the explorer of the chain it queried. `check_address_type` reports the code size in bytes and no longer advertises "known entity" lookups it cannot do. `check_approval_risks` lists the allowance reads that failed (`unreadable`) instead of reporting a clean wallet, and its description says it only checks the configured DEX spenders.
 - Gas: `calculate_tx_cost` is described as returning native and USD cost but returned only a note that USD needs a price feed. It now prices the cost from the chain's Chainlink native token feed (with the feed address and update time), and returns `usd: null` with the reason on chains that have no configured feed, such as opBNB. `get_standard_gas_limits` no longer lists a `bridge` operation, which had no bridge behind it.
@@ -36,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- An unused random-string helper in `src/gnfd/util.ts`.
 - The bridge module (6 tools: `get_bridge_quote`, `execute_bridge`, `get_bridge_status`, `get_supported_bridges`, `estimate_bridge_time`, `get_bridge_fees`; 2 prompts: `analyze_bridge_route`, `bridge_portfolio`). Nothing real was behind it: quotes and fees were a flat 0.3% of the amount, times and supported chains were a static table, `execute_bridge` returned a "prepared" status without building or sending a transaction, and `get_bridge_status` always reported the destination as pending. The server has no bridge contract integration or aggregator API, so the tools were removed rather than renamed.
 - Unregistered code that no entry point reached: `src/modules/`, `src/vendors/`, `src/sperax/` and the deployment and mev EVM modules. It exposed no tools and is in git history.
 - Documentation pages and examples copied from another project that described tools this server does not have, the invented skills manifest (`SKILLS.md`), `.well-known/ai-plugin.json` and the fabricated demo images.

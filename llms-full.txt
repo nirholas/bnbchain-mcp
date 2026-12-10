@@ -131,7 +131,7 @@ Every EVM tool takes `network` (default `bsc`). Signing tools take `privateKey`,
 ### Lending (4)
 
 - `get_lending_position`: Get a user's lending/borrowing position on a protocol. Parameters: `network`, `protocol`, `userAddress`.
-- `get_lending_rates`: Get current supply and borrow rates for a lending market. Parameters: `network`, `protocol`, `asset`.
+- `get_lending_rates`: Get current supply and borrow rates for a lending market. Aave markets need the asset address; Compound markets do not. Parameters: `network`, `protocol`, `asset`.
 - `get_lending_protocols`: Get list of supported lending protocols on a network. Parameters: `network`.
 - `calculate_health_factor`: Calculate health factor after a potential action. Parameters: `currentCollateral`, `currentDebt`, `liquidationThreshold`, `action`, `amount`.
 

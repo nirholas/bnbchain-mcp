@@ -8,18 +8,6 @@ import { Mime } from "mime"
 import otherTypes from "mime/types/other.js"
 import standardTypes from "mime/types/standard.js"
 
-export const generateString = (length: number) => {
-  const characters = "abcdefghijklmnopqrstuvwxyz"
-
-  let result = ""
-  const charactersLength = characters.length
-  for (let i = 0; i < length; i++) {
-    result += characters.charAt(Math.floor(Math.random() * charactersLength))
-  }
-
-  return result
-}
-
 /**
  * Standard response type for GNFD operations
  */
