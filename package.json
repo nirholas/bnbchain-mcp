@@ -45,6 +45,7 @@
   },
   "homepage": "https://github.com/nirholas/bnbchain-mcp#readme",
   "dependencies": {
+    "@bnb-chain/greenfield-cosmos-types": "0.4.0-alpha.32",
     "@bnb-chain/greenfield-js-sdk": "^2.2.2",
     "@bnb-chain/reed-solomon": "^1.1.4",
     "@modelcontextprotocol/sdk": "^1.30.0",
