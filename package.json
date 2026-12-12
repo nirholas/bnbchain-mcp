@@ -50,7 +50,7 @@
     "@bnb-chain/reed-solomon": "^1.1.4",
     "@modelcontextprotocol/sdk": "^1.30.0",
     "cors": "^2.8.6",
-    "dotenv": "^16.6.1",
+    "dotenv": "^18.0.10",
     "express": "^4.22.2",
     "libsodium-sumo": "^0.8.4",
     "libsodium-wrappers-sumo": "^0.8.4",
